@@ -18,7 +18,7 @@
 /* iOS-style layout: large title, grouped lists, translucent bottom tab bar (Home, Accounts, +, Settings). Navy / graphite / white. */
 :root {
   --bg: #f4f5f7; --surface: #ffffff; --surface-2: #eef0f3; --ink: #1a1e26; --muted: #6a7280; --line: #e3e6eb;
-  --accent: #14315c; --accent-ink: #ffffff; --soft: #e5ebf5; --bad: #b3372c; --good: #1f7a4d;
+  --accent: #2f6fb5; --accent-ink: #ffffff; --soft: #e3edf8; --bad: #b3372c; --good: #1f7a4d; --wait: #b9770e;
   --seg-on: #ffffff; --shadow: 0 1px 2px rgba(16, 24, 40, .06); --pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150' viewBox='0 0 150 150'%3E%3Cg fill='none' stroke='%2314315c' stroke-opacity='.085' stroke-width='3.6' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath transform='translate(36 40) rotate(-14) scale(.3) translate(-50 -48)' d='M30 22C30 14 40 12 50 17C60 12 70 14 70 22C70 34 66 40 65 52C64 66 62 84 56 84C51 84 52 66 50 62C48 66 49 84 44 84C38 84 36 66 35 52C34 40 30 34 30 22Z'/%3E%3Cpath transform='translate(113 109) rotate(16) scale(.3) translate(-50 -48)' d='M30 22C30 14 40 12 50 17C60 12 70 14 70 22C70 34 66 40 65 52C64 66 62 84 56 84C51 84 52 66 50 62C48 66 49 84 44 84C38 84 36 66 35 52C34 40 30 34 30 22Z'/%3E%3C/g%3E%3Cg fill='%2314315c' fill-opacity='.085'%3E%3Ccircle cx='112' cy='32' r='1.6'/%3E%3Ccircle cx='30' cy='112' r='1.6'/%3E%3Ccircle cx='74' cy='76' r='1.2'/%3E%3C/g%3E%3C/svg%3E");
   --warn-bg: #fbecd0; --warn-ink: #7a4800;
   --font-ui: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Segoe UI", system-ui, sans-serif;
@@ -27,20 +27,20 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --bg: #0b0e13; --surface: #151a22; --surface-2: #1d232d; --ink: #eceff4; --muted: #8e98a8; --line: #262d39;
-    --accent: #7ea6e6; --accent-ink: #0a1830; --soft: #1b2a45; --bad: #f08a80; --good: #5fcf9d; --seg-on: #323b4a; --shadow: none; --pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150' viewBox='0 0 150 150'%3E%3Cg fill='none' stroke='%237ea6e6' stroke-opacity='.09' stroke-width='3.6' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath transform='translate(36 40) rotate(-14) scale(.3) translate(-50 -48)' d='M30 22C30 14 40 12 50 17C60 12 70 14 70 22C70 34 66 40 65 52C64 66 62 84 56 84C51 84 52 66 50 62C48 66 49 84 44 84C38 84 36 66 35 52C34 40 30 34 30 22Z'/%3E%3Cpath transform='translate(113 109) rotate(16) scale(.3) translate(-50 -48)' d='M30 22C30 14 40 12 50 17C60 12 70 14 70 22C70 34 66 40 65 52C64 66 62 84 56 84C51 84 52 66 50 62C48 66 49 84 44 84C38 84 36 66 35 52C34 40 30 34 30 22Z'/%3E%3C/g%3E%3Cg fill='%237ea6e6' fill-opacity='.09'%3E%3Ccircle cx='112' cy='32' r='1.6'/%3E%3Ccircle cx='30' cy='112' r='1.6'/%3E%3Ccircle cx='74' cy='76' r='1.2'/%3E%3C/g%3E%3C/svg%3E");
+    --accent: #7ea6e6; --accent-ink: #0a1830; --soft: #1b2a45; --bad: #f08a80; --good: #5fcf9d; --wait: #f0c05a; --seg-on: #323b4a; --shadow: none; --pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150' viewBox='0 0 150 150'%3E%3Cg fill='none' stroke='%237ea6e6' stroke-opacity='.09' stroke-width='3.6' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath transform='translate(36 40) rotate(-14) scale(.3) translate(-50 -48)' d='M30 22C30 14 40 12 50 17C60 12 70 14 70 22C70 34 66 40 65 52C64 66 62 84 56 84C51 84 52 66 50 62C48 66 49 84 44 84C38 84 36 66 35 52C34 40 30 34 30 22Z'/%3E%3Cpath transform='translate(113 109) rotate(16) scale(.3) translate(-50 -48)' d='M30 22C30 14 40 12 50 17C60 12 70 14 70 22C70 34 66 40 65 52C64 66 62 84 56 84C51 84 52 66 50 62C48 66 49 84 44 84C38 84 36 66 35 52C34 40 30 34 30 22Z'/%3E%3C/g%3E%3Cg fill='%237ea6e6' fill-opacity='.09'%3E%3Ccircle cx='112' cy='32' r='1.6'/%3E%3Ccircle cx='30' cy='112' r='1.6'/%3E%3Ccircle cx='74' cy='76' r='1.2'/%3E%3C/g%3E%3C/svg%3E");
     --warn-bg: #36290f; --warn-ink: #e6b04f; color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
   --bg: #0b0e13; --surface: #151a22; --surface-2: #1d232d; --ink: #eceff4; --muted: #8e98a8; --line: #262d39;
-  --accent: #7ea6e6; --accent-ink: #0a1830; --soft: #1b2a45; --bad: #f08a80; --good: #5fcf9d; --seg-on: #323b4a; --shadow: none; --pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150' viewBox='0 0 150 150'%3E%3Cg fill='none' stroke='%237ea6e6' stroke-opacity='.09' stroke-width='3.6' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath transform='translate(36 40) rotate(-14) scale(.3) translate(-50 -48)' d='M30 22C30 14 40 12 50 17C60 12 70 14 70 22C70 34 66 40 65 52C64 66 62 84 56 84C51 84 52 66 50 62C48 66 49 84 44 84C38 84 36 66 35 52C34 40 30 34 30 22Z'/%3E%3Cpath transform='translate(113 109) rotate(16) scale(.3) translate(-50 -48)' d='M30 22C30 14 40 12 50 17C60 12 70 14 70 22C70 34 66 40 65 52C64 66 62 84 56 84C51 84 52 66 50 62C48 66 49 84 44 84C38 84 36 66 35 52C34 40 30 34 30 22Z'/%3E%3C/g%3E%3Cg fill='%237ea6e6' fill-opacity='.09'%3E%3Ccircle cx='112' cy='32' r='1.6'/%3E%3Ccircle cx='30' cy='112' r='1.6'/%3E%3Ccircle cx='74' cy='76' r='1.2'/%3E%3C/g%3E%3C/svg%3E");
+  --accent: #7ea6e6; --accent-ink: #0a1830; --soft: #1b2a45; --bad: #f08a80; --good: #5fcf9d; --wait: #f0c05a; --seg-on: #323b4a; --shadow: none; --pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150' viewBox='0 0 150 150'%3E%3Cg fill='none' stroke='%237ea6e6' stroke-opacity='.09' stroke-width='3.6' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath transform='translate(36 40) rotate(-14) scale(.3) translate(-50 -48)' d='M30 22C30 14 40 12 50 17C60 12 70 14 70 22C70 34 66 40 65 52C64 66 62 84 56 84C51 84 52 66 50 62C48 66 49 84 44 84C38 84 36 66 35 52C34 40 30 34 30 22Z'/%3E%3Cpath transform='translate(113 109) rotate(16) scale(.3) translate(-50 -48)' d='M30 22C30 14 40 12 50 17C60 12 70 14 70 22C70 34 66 40 65 52C64 66 62 84 56 84C51 84 52 66 50 62C48 66 49 84 44 84C38 84 36 66 35 52C34 40 30 34 30 22Z'/%3E%3C/g%3E%3Cg fill='%237ea6e6' fill-opacity='.09'%3E%3Ccircle cx='112' cy='32' r='1.6'/%3E%3Ccircle cx='30' cy='112' r='1.6'/%3E%3Ccircle cx='74' cy='76' r='1.2'/%3E%3C/g%3E%3C/svg%3E");
   --warn-bg: #36290f; --warn-ink: #e6b04f; color-scheme: dark;
 }
 :root[data-theme="light"] { color-scheme: light; }
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 body {
   background-color: var(--bg); background-image: var(--pattern); background-size: 150px 150px; color: var(--ink); font-family: var(--font-ui); font-size: 15px; line-height: 1.4; margin: 0;
-  padding-top: max(14px, env(safe-area-inset-top, 0px)); padding-bottom: calc(150px + env(safe-area-inset-bottom, 0px));
+  padding-top: 0; padding-bottom: calc(150px + env(safe-area-inset-bottom, 0px));
   padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
 }
 .wrap { max-width: 640px; margin: 0 auto; }
@@ -75,7 +75,7 @@ h2 { font-size: 13px; margin: 0; font-weight: 600; letter-spacing: .06em; text-t
 .banner { background: var(--warn-bg); color: var(--warn-ink); border-radius: 12px; padding: 10px 12px; display: flex; gap: 8px 12px; justify-content: space-between; align-items: center; font-size: 13.5px; }
 .banner .btn { background: transparent; color: inherit; border: 1px solid currentColor; min-height: 32px; padding: 0 12px; font-size: 13px; }
 
-.hero { background: linear-gradient(150deg, #1b3f73, #0f274c); color: #fff; border-radius: 18px; padding: 16px; display: flex; flex-direction: column; gap: 2px; box-shadow: 0 6px 18px rgba(15, 39, 76, .22); }
+.hero { background: linear-gradient(150deg, #3b7fc8, #265f9f); color: #fff; border-radius: 18px; padding: 16px; display: flex; flex-direction: column; gap: 2px; box-shadow: 0 6px 18px rgba(47, 111, 181, .28); }
 .hero-l { font-size: 13px; opacity: .72; font-weight: 500; }
 .hero-v { font-size: 30px; font-weight: 700; letter-spacing: -.02em; font-variant-numeric: tabular-nums; line-height: 1.15; overflow-wrap: anywhere; }
 .hero-v:nth-of-type(n+2) { font-size: 22px; opacity: .92; }
@@ -96,6 +96,21 @@ h2 { font-size: 13px; margin: 0; font-weight: 600; letter-spacing: .06em; text-t
 .li-amt { text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; display: flex; flex-direction: column; font-size: 15px; }
 .li-amt small { color: var(--muted); font-weight: 400; font-size: 12px; }
 .li-amt.debt { color: var(--bad); }
+.st { display: inline-block; font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 999px; margin-top: 3px; background: var(--surface-2); }
+.st.progress { color: var(--wait); } .st.done { color: var(--good); } .st.rejected { color: var(--bad); }
+.li.rej .li-main b, .li.rej .li-amt { text-decoration: line-through; color: var(--muted); }
+.li-amt.good { color: var(--good); } .li-amt.bad { color: var(--bad); }
+.stbtns { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.stbtns .ty { border-radius: 10px; text-align: center; padding: 6px 4px; font-size: 13.5px; }
+.stbtns .ty[aria-pressed="true"].progress { background: var(--wait); color: #1a1200; }
+.stbtns .ty[aria-pressed="true"].done { background: var(--good); color: #fff; }
+.stbtns .ty[aria-pressed="true"].rejected { background: var(--bad); color: #fff; }
+.stat-row { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; padding: 10px 14px; border-top: 1px solid var(--line); }
+.stat-row:first-child { border-top: 0; } .stat-row b { font-weight: 600; } .stat-row span { text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; }
+.stat-row small { color: var(--muted); } .stat-bar { grid-column: 1 / -1; height: 4px; border-radius: 4px; background: var(--surface-2); overflow: hidden; }
+.donut { position: relative; width: 190px; height: 190px; margin: 6px auto 0; } .donut svg { width: 100%; height: 100%; } .donut-c { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; text-align: center; font-weight: 700; font-size: 14px; padding: 0 44px; font-variant-numeric: tabular-nums; }
+.dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 8px; }
+.stat-bar i { display: block; height: 100%; background: var(--accent); }
 .li .chev { color: var(--muted); margin-left: 6px; font-size: 18px; }
 .kv { display: flex; justify-content: space-between; gap: 12px; padding: 11px 14px; font-size: 15px; align-items: baseline; }
 .kv span { color: var(--muted); }
@@ -179,9 +194,19 @@ input::placeholder { color: var(--muted); opacity: .8; }
 .nav .plus[aria-current="page"] { color: var(--accent-ink); }
 .nav .plus svg { width: 26px; height: 26px; stroke-width: 2.2; }
 .fab { position: fixed; z-index: 25; right: max(16px, env(safe-area-inset-right, 0px)); bottom: calc(76px + env(safe-area-inset-bottom, 0px)); width: 58px; height: 58px; border-radius: 50%; border: 0; padding: 0; display: grid; place-items: center;
-  background: var(--accent); color: var(--accent-ink); box-shadow: 0 8px 20px rgba(15, 39, 76, .35); }
+  background: var(--accent); color: var(--accent-ink); box-shadow: 0 8px 20px rgba(47, 111, 181, .38); }
 .fab svg { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; }
 .fab[hidden] { display: none; }
+.srow .val + .chev { margin-left: 0; }
+.srow .val { margin-left: auto; color: var(--muted); font-size: 14px; max-width: 45%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lock { position: fixed; inset: 0; z-index: 200; background: var(--bg); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; padding: 24px; }
+.lock[hidden] { display: none; }
+.lock h2 { margin: 0; font-size: 18px; text-align: center; }
+.pdots { display: flex; gap: 14px; } .pdots i { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--accent); } .pdots i.on { background: var(--accent); }
+.pdots.shake { animation: shk .3s; } @keyframes shk { 25% { transform: translateX(-8px); } 75% { transform: translateX(8px); } }
+.pad { display: grid; grid-template-columns: repeat(3, 72px); gap: 14px; }
+.pad button { height: 72px; border-radius: 50%; border: 0; background: var(--surface); box-shadow: var(--shadow); font-size: 26px; font-weight: 500; color: var(--ink); }
+.pad button:active { background: var(--soft); } .pad .ghost { background: transparent; box-shadow: none; font-size: 16px; }
 .labcard { display: flex; align-items: center; gap: 14px; background: var(--soft); border-radius: 18px; padding: 14px; }
 .labcard .tile { width: 54px; height: 54px; border-radius: 15px; background: var(--accent); color: var(--accent-ink); display: grid; place-items: center; flex: none; }
 .labcard .tile svg { width: 32px; height: 32px; }
@@ -197,7 +222,30 @@ input::placeholder { color: var(--muted); opacity: .8; }
 .srow .val { margin-left: auto; color: var(--muted); }
 .srow .chev { margin-left: auto; color: var(--muted); font-size: 18px; }
 .seg svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; vertical-align: -2px; margin-right: 4px; }
-.toast { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(150px + env(safe-area-inset-bottom, 0px)); z-index: 60; background: var(--ink); color: var(--bg); padding: 10px 16px; border-radius: 12px; font-size: 14px; max-width: 90%; }
+.toast { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(150px + env(safe-area-inset-bottom, 0px)); z-index: 300; background: var(--ink); color: var(--bg); padding: 10px 16px; border-radius: 12px; font-size: 14px; max-width: 90%; }
+/* ---- iOS 27 "refined Liquid Glass": floating controls, adjustable transparency (--ga 0.15 clear .. 0.95 tinted) ---- */
+:root { --ga: .55; --fa: .8; --sa: .8; --glass-rgb: 255, 255, 255; --edge: rgba(0, 0, 0, .10); --spec: rgba(255, 255, 255, .75); --glass-fx: saturate(180%) blur(22px); }
+:root[data-theme="dark"] { --glass-rgb: 38, 44, 58; --edge: rgba(0, 0, 0, .45); --spec: rgba(255, 255, 255, .22); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --glass-rgb: 38, 44, 58; --edge: rgba(0, 0, 0, .45); --spec: rgba(255, 255, 255, .22); } }
+@media (prefers-reduced-transparency: reduce) { :root { --ga: .97 !important; --fa: 1 !important; --sa: 1 !important; } }
+.nav { left: 50%; right: auto; transform: translateX(-50%); width: min(calc(100% - 32px), 400px); bottom: calc(12px + env(safe-area-inset-bottom, 0px)); padding: 5px; border-radius: 999px; gap: 2px;
+  background: rgba(var(--glass-rgb), var(--ga)); -webkit-backdrop-filter: var(--glass-fx); backdrop-filter: var(--glass-fx); border: 0;
+  box-shadow: inset 0 0 0 .5px var(--edge), inset 0 1px 0 var(--spec), 0 10px 30px rgba(10, 25, 50, .16); }
+.nav button { border-radius: 999px; padding: 7px 4px 6px; }
+.nav button[aria-current="page"] { background: color-mix(in srgb, var(--accent) 14%, transparent); }
+.fab { bottom: calc(92px + env(safe-area-inset-bottom, 0px)); background: color-mix(in srgb, var(--accent) calc(var(--fa) * 100%), transparent); color: var(--accent-ink);
+  -webkit-backdrop-filter: var(--glass-fx); backdrop-filter: var(--glass-fx); box-shadow: inset 0 0 0 .5px var(--edge), inset 0 1.5px 0 var(--spec), 0 10px 26px rgba(10, 25, 50, .28); }
+.top { position: sticky; top: 0; z-index: 15; margin: calc(var(--lift, 0px) * -1) -16px 0; padding: max(8px, env(safe-area-inset-top, 0px)) 18px 6px; transition: background .2s, box-shadow .2s; }
+body.scrolled .top { background: rgba(var(--glass-rgb), calc(var(--ga) * .85)); -webkit-backdrop-filter: var(--glass-fx); backdrop-filter: var(--glass-fx); box-shadow: 0 .5px 0 var(--edge); }
+.sheet { background: rgba(var(--glass-rgb), var(--sa)); -webkit-backdrop-filter: var(--glass-fx); backdrop-filter: var(--glass-fx); border-radius: 28px 28px 0 0; box-shadow: inset 0 1px 0 var(--spec), 0 -10px 34px rgba(10, 25, 50, .22); }
+.sheet-bg { background: rgba(0, 0, 0, .28); }
+.toast { background: rgba(20, 26, 38, .82); color: #fff; -webkit-backdrop-filter: var(--glass-fx); backdrop-filter: var(--glass-fx); border-radius: 999px; padding: 10px 18px; }
+.pad button { background: rgba(var(--glass-rgb), calc(var(--ga) + .2)); -webkit-backdrop-filter: var(--glass-fx); backdrop-filter: var(--glass-fx); box-shadow: inset 0 0 0 .5px var(--edge), inset 0 1px 0 var(--spec); }
+.gl-demo { display: flex; align-items: center; gap: 12px; padding: 14px; }
+.gl-demo input[type=range] { flex: 1; accent-color: var(--accent); }
+.gl-prev { height: 70px; border-radius: 18px; display: grid; place-items: center; margin: 4px 0 10px; background: linear-gradient(135deg, #14315c, #2f6fb5 60%, #6fa8dc); }
+.gl-prev span { padding: 10px 22px; border-radius: 999px; font-weight: 600; background: rgba(var(--glass-rgb), var(--ga)); -webkit-backdrop-filter: var(--glass-fx); backdrop-filter: var(--glass-fx); box-shadow: inset 0 0 0 .5px var(--edge), inset 0 1px 0 var(--spec); }
+html.inapp .top { padding-top: 96px; }
 </style>
 
 <div class="wrap">
@@ -218,12 +266,12 @@ input::placeholder { color: var(--muted); opacity: .8; }
       months: ["Yanvar", "Fevral", "Mart", "Aprel", "May", "Iyun", "Iyul", "Avgust", "Sentabr", "Oktabr", "Noyabr", "Dekabr"],
       title: "Protez hisobi", tab_home: "Bosh", tab_add: "Yangi hisob", tab_report: "Hisob", tab_settings: "Sozlamalar",
       ttl_home: "Bosh sahifa", ttl_report: "Hisob", ttl_add: "Yangi hisob", ttl_settings: "Sozlamalar",
-      balance: "Umumiy balans", month_balance: "{m} balansi", total_debt_all: "Umumiy qarz (barcha oylar)", paid: "To'langan", debt: "Qarz", st_works: "Ishlar", st_clients: "Mijozlar", st_debtors: "Qarzdorlar", debts: "Qarzlar",
+      balance: "Umumiy balans", st_progress: "Jarayonda", st_done: "Bitgan", st_rejected: "Rad etilgan", status_l: "Ish holati", stats_title: "Oy statistikasi", stat_rev: "Daromad", stat_qty: "Dona", stats_empty: "Bu oyda ishlar yo'q", pcs: "dona", settled: "To'langan", month_balance: "{m} balansi", reserve: "Jamg'arma ({p}%)", reserve_m: "shu oy", reserve_all: "jami", reserve_pct: "Jamg'arma foizi (%)", ai_title: "AI yordamchi", ai_ph: "Savol yozing…", ai_btn: "So'rash", ai_busy: "O'ylayapman…", ai_q1: "Kim ko'p qarz?", ai_q2: "Oy xulosasi", ai_q3: "Qarz eslatmasi", ai_fail: "Javob olinmadi. Qayta urinib ko'ring.", total_debt_all: "Umumiy qarz (barcha oylar)", paid: "To'langan", debt: "Qarz", st_works: "Ishlar", st_clients: "Mijozlar", st_debtors: "Qarzdorlar", debts: "Qarzlar",
       empty_all: "Hali hech narsa kiritilmagan", seg_clients: "Mijozlar", seg_orders: "Buyurtmalar", search_ph: "Mijoz, bemor yoki ishni qidirish",
       no_works_month: "Bu oyda ish yo'q", no_orders: "Bu oyda buyurtma yo'q", month_acc: "Oy hisobi", month_paid: "Oy ichida to'langan",
       total_debt: "Umumiy qarz", advance: "Avans (ortiqcha to'lov)", works_title: "Ishlar ({n})", payments: "To'lovlar", add_pay: "To'lov qo'shish",
       pay_edit: "To'lovni tahrirlash", pay_amount: "Summa", t_pay_added: "To'lov qo'shildi", t_pay_saved: "To'lov saqlandi", t_pay_deleted: "To'lov o'chirildi", t_pay_amount: "Summani kiriting", t_backup_ok: "Zaxira nusxa tayyor",
-      sec_lab: "Laboratoriya ma'lumotlari", lab_sub: "Dental Laboratory", sec_data: "Ma'lumotlar", row_backup: "Zaxira nusxa (backup)", row_restore: "Ma'lumotlarni tiklash", about: "Dastur haqida", version: "Versiya", sec_lang: "Til", sec_mode: "Ish rejimi", sec_pdf: "PDF", pdf_note: "PDF hisobotda laboratoriya nomi, telefon va manzil chiqadi. PDF'ni Hisob bo'limida mijozni ochib yaratasiz.",
+      sec_lab: "Laboratoriya ma'lumotlari", glass_l: "Shaffoflik (Liquid Glass)", glass_clear: "Shaffof", glass_tint: "Rangli", glass_note: "Pastki menyu, + tugma, sarlavha va oynalarning shisha effekti. Slayder iOS 27 dagi kabi: shaffofdan to bir xil ranggacha.", sec_pin: "PIN kod", pin_on: "Yoqilgan", pin_off: "O'chiq", pin_enter: "PIN kodni kiriting", pin_new: "Yangi PIN kod (4 raqam)", pin_again: "PIN kodni takrorlang", pin_old: "Joriy PIN kodni kiriting", pin_wrong: "PIN noto'g'ri", pin_mismatch: "Kodlar mos kelmadi", pin_saved: "PIN kod yoqildi", pin_removed: "PIN kod o'chirildi", pin_set: "PIN kodni yoqish", pin_change: "PIN kodni o'zgartirish", pin_remove: "PIN kodni o'chirish", pin_info: "Ilova ochilganda va 1 daqiqadan ortiq fonda turganda PIN so'raladi. Kod faqat shu qurilmada saqlanadi. Unutib qo'ysangiz tiklab bo'lmaydi, shuning uchun avval zaxira nusxa oling.", pin_cancel: "Bekor qilish", lab_sub: "Dental Laboratory", sec_data: "Ma'lumotlar", row_backup: "Zaxira nusxa (backup)", row_restore: "Ma'lumotlarni tiklash", about: "Dastur haqida", version: "Versiya", sec_lang: "Til", sec_mode: "Ish rejimi", sec_pdf: "PDF", pdf_note: "PDF hisobotda laboratoriya nomi, telefon va manzil chiqadi. PDF'ni Hisob bo'limida mijozni ochib yaratasiz.",
       settings: "Sozlamalar", cur_label: "Pul birligi", jaw_split: "Har xil turda", price_up: "Yuqori jag narxi", price_low: "Pastki jag narxi", note: "Izoh (ixtiyoriy)", p_note: "Izoh",
       banner: "PDF hisobotning tepasida laboratoriya nomi va telefon raqami chiqishi uchun avval Sozlamalarni to'ldiring.", fill: "Sozlash",
       lab_name: "Laboratoriya nomi", phone: "Telefon", address: "Manzil (ixtiyoriy)", save: "Saqlash",
@@ -256,12 +304,12 @@ input::placeholder { color: var(--muted); opacity: .8; }
       months: ["Январь", "Февраль", "Март", "Апрель", "Май", "Июнь", "Июль", "Август", "Сентябрь", "Октябрь", "Ноябрь", "Декабрь"],
       title: "Учёт протезов", tab_home: "Главная", tab_add: "Новый счёт", tab_report: "Счёт", tab_settings: "Настройки",
       ttl_home: "Главная", ttl_report: "Счета", ttl_add: "Новый счёт", ttl_settings: "Настройки",
-      balance: "Общий баланс", month_balance: "Баланс: {m}", total_debt_all: "Общий долг (все месяцы)", paid: "Оплачено", debt: "Долг", st_works: "Работы", st_clients: "Клиенты", st_debtors: "Должники", debts: "Долги",
+      balance: "Общий баланс", st_progress: "В работе", st_done: "Готово", st_rejected: "Отклонено", status_l: "Статус работы", stats_title: "Статистика месяца", stat_rev: "Доход", stat_qty: "Шт.", stats_empty: "В этом месяце работ нет", pcs: "шт.", settled: "Оплачено", month_balance: "Баланс: {m}", reserve: "Накопления ({p}%)", reserve_m: "за месяц", reserve_all: "всего", reserve_pct: "Процент накоплений (%)", ai_title: "AI-помощник", ai_ph: "Введите вопрос…", ai_btn: "Спросить", ai_busy: "Думаю…", ai_q1: "Кто больше должен?", ai_q2: "Итоги месяца", ai_q3: "Напоминание о долге", ai_fail: "Нет ответа. Попробуйте ещё раз.", total_debt_all: "Общий долг (все месяцы)", paid: "Оплачено", debt: "Долг", st_works: "Работы", st_clients: "Клиенты", st_debtors: "Должники", debts: "Долги",
       empty_all: "Пока ничего не добавлено", seg_clients: "Клиенты", seg_orders: "Заказы", search_ph: "Поиск: клиент, пациент, работа",
       no_works_month: "В этом месяце работ нет", no_orders: "В этом месяце заказов нет", month_acc: "Счёт за месяц", month_paid: "Оплачено за месяц",
       total_debt: "Общий долг", advance: "Аванс (переплата)", works_title: "Работы ({n})", payments: "Оплаты", add_pay: "Добавить оплату",
       pay_edit: "Изменить оплату", pay_amount: "Сумма", t_pay_added: "Оплата добавлена", t_pay_saved: "Оплата сохранена", t_pay_deleted: "Оплата удалена", t_pay_amount: "Введите сумму", t_backup_ok: "Резервная копия готова",
-      sec_lab: "Данные лаборатории", lab_sub: "Dental Laboratory", sec_data: "Данные", row_backup: "Резервная копия", row_restore: "Восстановить данные", about: "О программе", version: "Версия", sec_lang: "Язык", sec_mode: "Режим работы", sec_pdf: "PDF", pdf_note: "В PDF выводятся название лаборатории, телефон и адрес. PDF создаётся в разделе «Счета» при открытии клиента.",
+      sec_lab: "Данные лаборатории", glass_l: "Прозрачность (Liquid Glass)", glass_clear: "Прозрачно", glass_tint: "Окрашено", glass_note: "Стеклянный эффект нижнего меню, кнопки +, заголовка и окон. Ползунок как в iOS 27: от прозрачного до сплошного цвета.", sec_pin: "PIN-код", pin_on: "Включён", pin_off: "Выкл.", pin_enter: "Введите PIN-код", pin_new: "Новый PIN-код (4 цифры)", pin_again: "Повторите PIN-код", pin_old: "Введите текущий PIN-код", pin_wrong: "Неверный PIN", pin_mismatch: "Коды не совпали", pin_saved: "PIN-код включён", pin_removed: "PIN-код отключён", pin_set: "Включить PIN-код", pin_change: "Изменить PIN-код", pin_remove: "Отключить PIN-код", pin_info: "PIN запрашивается при открытии и если приложение было в фоне больше минуты. Код хранится только на этом устройстве и не восстанавливается, поэтому сначала сделайте резервную копию.", pin_cancel: "Отмена", lab_sub: "Dental Laboratory", sec_data: "Данные", row_backup: "Резервная копия", row_restore: "Восстановить данные", about: "О программе", version: "Версия", sec_lang: "Язык", sec_mode: "Режим работы", sec_pdf: "PDF", pdf_note: "В PDF выводятся название лаборатории, телефон и адрес. PDF создаётся в разделе «Счета» при открытии клиента.",
       settings: "Настройки", cur_label: "Валюта", jaw_split: "Разные виды", price_up: "Цена верхней", price_low: "Цена нижней", note: "Примечание (необязательно)", p_note: "Примечание",
       banner: "Чтобы название лаборатории и телефон выводились в шапке PDF, сначала заполните Настройки.", fill: "Заполнить",
       lab_name: "Название лаборатории", phone: "Телефон", address: "Адрес (необязательно)", save: "Сохранить",
@@ -324,13 +372,25 @@ input::placeholder { color: var(--muted); opacity: .8; }
   }
   function t(k, v) { return tr(lang, k, v); }
 
-  var rows = [], pays = [], settings = { labName: "", phone: "", address: "", cur: "so'm" };
+  var rows = [], pays = [], settings = { labName: "", phone: "", address: "", cur: "so'm", reservePct: 20 };
   var db = null, ready = false, setReady = false, downloads = null;
   var C = window.claude, inClaude = !!(C && C.use);
   var now = new Date();
   var ui = { step: 1, tab: "home", client: "", hmode: "clients", q: "", paySheet: null, returnTab: "add", month: now.getFullYear() + "-" + pad(now.getMonth() + 1), doctor: "", editId: "", pendingDel: false, busy: false, pdfLang: (function () { try { var v = localStorage.getItem("protez-hisob-pdflang-v1"); return v === "uz" || v === "ru" ? v : null; } catch (e) { return null; } })(), draft: null, lastUrl: "" };
   ui.draft = newDraft("", null); ui.sheet = null;
 
+  var LS_GLASS = "protez-hisob-glass-v1", glassPct = 50;
+  try { var gv = localStorage.getItem(LS_GLASS); if (gv !== null && gv !== "") glassPct = Math.max(0, Math.min(100, Number(gv))); } catch (e) {}
+  function applyGlass() { var r = document.documentElement.style, p = glassPct / 100; r.setProperty("--ga", (0.14 + p * 0.82).toFixed(2)); r.setProperty("--fa", (0.55 + p * 0.45).toFixed(2)); r.setProperty("--sa", (0.7 + p * 0.28).toFixed(2)); }
+  applyGlass();
+  if (inClaude) document.documentElement.classList.add("inapp");
+  function fitTop() {
+    if (!inClaude) return; var tp = document.querySelector(".top"); if (!tp || window.scrollY > 0) return;
+    var r = document.documentElement.style; r.setProperty("--lift", "0px");
+    var y = tp.getBoundingClientRect().top; if (y > 2) r.setProperty("--lift", Math.round(y) + "px");
+  }
+  setTimeout(fitTop, 150); setTimeout(fitTop, 900); window.addEventListener("resize", fitTop);
+  window.addEventListener("scroll", function () { document.body.classList.toggle("scrolled", window.scrollY > 6); }, { passive: true });
   var themeMode = "auto";
   try { themeMode = localStorage.getItem(LS_THEME) || "auto"; } catch (e) {}
   function applyTheme() {
@@ -351,7 +411,7 @@ input::placeholder { color: var(--muted); opacity: .8; }
   function moneyC(n, c) { return fmt(n) + " " + (c === "USD" ? "USD" : "UZS"); }
   function totalsBy(list) {
     var m = { UZS: 0, USD: 0 }, seen = {};
-    list.forEach(function (r) { var c = curOf(r); m[c] += sum(r); seen[c] = 1; });
+    live(list).forEach(function (r) { var c = curOf(r); m[c] += sum(r); seen[c] = 1; });
     return ["UZS", "USD"].filter(function (c) { return seen[c]; }).map(function (c) { return [c, m[c]]; });
   }
   function totalsText(list) { var t = totalsBy(list); return t.length ? t.map(function (x) { return moneyC(x[1], x[0]); }).join(" + ") : moneyC(0, "UZS"); }
@@ -362,6 +422,9 @@ input::placeholder { color: var(--muted); opacity: .8; }
   }
   function today() { var d = new Date(); return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()); }
   function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
+  var STATUSES = ["progress", "done", "rejected"];
+  function stOf(r) { return STATUSES.indexOf(r.status) >= 0 ? r.status : "done"; }
+  function live(rs) { return rs.filter(function (r) { return stOf(r) !== "rejected"; }); }
   function sum(r) { return (Number(r.qty) || 0) * (Number(r.price) || 0); }
   function dm(iso) { var p = (iso || "").split("-"); return p.length === 3 ? p[2] + "." + p[1] : ""; }
   function monthLabelL(L, key) { var p = key.split("-"); return I18N[L].months[Number(p[1]) - 1] + " " + p[0]; }
@@ -379,10 +442,15 @@ input::placeholder { color: var(--muted); opacity: .8; }
   function newDraft(doctor, date) {
     var last = recent()[0]; ui.step = 1;
     return { id: "", doctor: doctor || "", patient: "", jaw: "", teeth: [], teethOpen: false, type: "", custom: false, qty: 1, qtyTouched: false, price: "", date: date || "",
-      cur: doctorCur(doctor) || (last ? curOf(last) : "UZS"), curTouched: false, note: "",
+      cur: doctorCur(doctor) || (last ? curOf(last) : "UZS"), curTouched: false, note: "", status: "progress",
       typeUp: "", customUp: false, priceUp: "", typeLow: "", customLow: false, priceLow: "" };
   }
   function defaultDate() { var d = today(); return d.slice(0, 7) === ui.month ? d : ui.month + "-01"; }
+  function resPct() { var v = Number(settings.reservePct); return isFinite(v) && settings.reservePct !== undefined && settings.reservePct !== "" ? v : 20; }
+  function reserveText(ps) {
+    var l = curList([], ps).map(function (x) { return moneyC(x[2] * resPct() / 100, x[0]); });
+    return l.length ? l.join(" + ") : moneyC(0, "UZS");
+  }
   function needSettings() { return !settings.labName || !settings.phone; }
 
   /* ---------- data: shared db inside Claude, otherwise this device ---------- */
@@ -440,7 +508,7 @@ input::placeholder { color: var(--muted); opacity: .8; }
   /* ---------- render ---------- */
   function curList(rs, ps) {
     var m = { UZS: [0, 0], USD: [0, 0] }, seen = {};
-    rs.forEach(function (r) { var c = curOf(r); m[c][0] += sum(r); seen[c] = 1; });
+    live(rs).forEach(function (r) { var c = curOf(r); m[c][0] += sum(r); seen[c] = 1; });
     ps.forEach(function (p) { var c = p.cur === "USD" ? "USD" : "UZS"; m[c][1] += Number(p.amount) || 0; seen[c] = 1; });
     return ["UZS", "USD"].filter(function (c) { return seen[c]; }).map(function (c) { return [c, m[c][0], m[c][1], m[c][0] - m[c][1]]; });
   }
@@ -460,7 +528,9 @@ input::placeholder { color: var(--muted); opacity: .8; }
     var inClient = ui.tab === "report" && ui.client;
     $("#kicker").textContent = settings.labName || t("title");
     $("#title").textContent = inClient ? ui.client : t("ttl_" + ui.tab);
-    var b = $("#back"); b.hidden = !inClient; b.textContent = "‹ " + t("tab_report");
+    var inSet = ui.tab === "settings" && !!ui.setPage;
+    if (inSet) $("#title").textContent = t({ lab: "sec_lab", lang: "sec_lang", mode: "sec_mode", pdf: "sec_pdf", data: "sec_data", about: "about", pin: "sec_pin" }[ui.setPage]);
+    var b = $("#back"); b.hidden = !(inClient || inSet); b.textContent = "‹ " + (inSet ? t("tab_settings") : t("tab_report"));
     var fab = $("#fab"); fab.hidden = ui.tab === "add"; fab.setAttribute("aria-label", t("tab_add"));
     var tabs = ["home", "report", "settings"];
     $("#nav").innerHTML = tabs.map(function (k) {
@@ -480,24 +550,46 @@ input::placeholder { color: var(--muted); opacity: .8; }
   }
 
   function liRow(r, withDoc) {
-    var meta = [typeLabel(lang, r.type), formulaText(lang, r)].filter(Boolean).join(" · ");
-    return '<button class="li" data-edit="' + r.id + '"><span class="li-main"><b>' + esc(r.patient) + '</b><small>' + esc((withDoc ? r.doctor + " · " : "") + dm(r.date) + " · " + meta) + '</small>' +
-      (r.note ? '<small>' + esc(r.note) + '</small>' : '') + '</span><span class="li-amt">' + esc(moneyC(sum(r), curOf(r))) + '<small>' + fmt(r.qty) + ' × ' + fmt(r.price) + '</small></span></button>';
+    var meta = [typeLabel(lang, r.type), formulaText(lang, r)].filter(Boolean).join(" · "), st = stOf(r);
+    var dl = debtsOf(ledgerOf(r.doctor)).length ? "bad" : "good";
+    return '<button class="li' + (st === "rejected" ? " rej" : "") + '" data-edit="' + r.id + '"><span class="li-main"><b>' + esc(r.patient) + '</b><small>' + esc((withDoc ? r.doctor + " · " : "") + dm(r.date) + " · " + meta) + '</small>' +
+      (r.note ? '<small>' + esc(r.note) + '</small>' : '') + '<span><span class="st ' + st + '" role="button" data-status="' + r.id + '">● ' + esc(t("st_" + st)) + '</span></span></span><span class="li-amt ' + (st === "rejected" ? "" : dl) + '">' + esc(moneyC(sum(r), curOf(r))) + '<small>' + fmt(r.qty) + ' × ' + fmt(r.price) + '</small></span></button>';
   }
   function clientRow(name) {
     var ms = monthOf(name), led = ledgerOf(name), dt = debtText(led);
     var sub = ms.length ? t("works_money", { n: ms.length, sum: totalsText(ms) }) : t("no_works_month");
     return '<button class="li" data-client="' + esc(name) + '"><span class="li-main"><b>' + esc(name) + '</b><small>' + esc(sub) + '</small></span>' +
-      (dt ? '<span class="li-amt debt">' + esc(dt) + '<small>' + esc(t("debt")) + '</small></span>' : '') + '<span class="chev">›</span></button>';
+      (dt ? '<span class="li-amt debt">' + esc(dt) + '<small>' + esc(t("debt")) + '</small></span>' : (led.length ? '<span class="li-amt good">' + esc(t("settled")) + '</span>' : '')) + '<span class="chev">›</span></button>';
   }
   function monthStepper() {
     return '<div class="mstep"><button data-mshift="-1" aria-label="‹">‹</button><b>' + esc(monthLabel(ui.month)) + '</b><button data-mshift="1" aria-label="›">›</button></div>';
   }
 
+  var PAL = ["#265f9f", "#5b9bd5", "#6fa8dc", "#1f7a4d", "#b9770e", "#8a5cc2", "#b3372c", "#7a8594", "#2aa6a0"];
+  function statsHtml(rs) {
+    var g = {}, order = [];
+    rs.forEach(function (r) { var ty = TYPE_ALIAS[r.type] || r.type; if (!g[ty]) { g[ty] = { ty: ty, qty: 0, list: [] }; order.push(ty); } g[ty].qty += Number(r.qty) || 0; g[ty].list.push(r); });
+    var hasU = rs.some(function (r) { return curOf(r) === "UZS"; }), hasD = rs.some(function (r) { return curOf(r) === "USD"; });
+    var cur = ui.statCur === "USD" && hasD || !hasU ? "USD" : "UZS", mode = ui.statMode === "qty" ? "qty" : "rev";
+    var arr = order.map(function (k) { var x = g[k]; x.rev = totalsBy(x.list.filter(function (r) { return curOf(r) === cur; })).reduce(function (a, c) { return a + c[1]; }, 0); x.val = mode === "qty" ? x.qty : x.rev; return x; })
+      .filter(function (x) { return x.val > 0; }).sort(function (a, b) { return b.val - a.val; });
+    var h = '<div class="sec"><h2>' + esc(t("stats_title")) + '</h2></div>';
+    if (!arr.length) return h + '<div class="group"><div class="empty">' + esc(t("stats_empty")) + '</div></div>';
+    var tot = arr.reduce(function (a, x) { return a + x.val; }, 0), C = 2 * Math.PI * 52, off = 0, segs = "";
+    arr.forEach(function (x, i) { var len = x.val / tot * C; segs += '<circle cx="70" cy="70" r="52" fill="none" stroke="' + PAL[i % PAL.length] + '" stroke-width="22" stroke-dasharray="' + len.toFixed(2) + ' ' + (C - len).toFixed(2) + '" stroke-dashoffset="' + (-off).toFixed(2) + '" transform="rotate(-90 70 70)"/>'; off += len; });
+    var center = mode === "qty" ? fmt(tot) + ' ' + t("pcs") : moneyC(tot, cur);
+    var tg = '<div class="seg small inline"><button data-statmode="rev" aria-pressed="' + (mode === "rev") + '">' + esc(t("stat_rev")) + '</button><button data-statmode="qty" aria-pressed="' + (mode === "qty") + '">' + esc(t("stat_qty")) + '</button></div>' +
+      (hasU && hasD ? ' <div class="seg small inline"><button data-statcur="UZS" aria-pressed="' + (cur === "UZS") + '">UZS</button><button data-statcur="USD" aria-pressed="' + (cur === "USD") + '">USD</button></div>' : '');
+    return h + '<div class="card"><div class="acts" style="gap:8px;flex-wrap:wrap">' + tg + '</div>' +
+      '<div class="donut"><svg viewBox="0 0 140 140" role="img">' + segs + '</svg><div class="donut-c">' + esc(center) + '</div></div></div>' +
+      '<div class="group">' + arr.map(function (x, i) {
+        return '<div class="stat-row"><b><i class="dot" style="background:' + PAL[i % PAL.length] + '"></i>' + esc(typeLabel(lang, x.ty)) + '</b><span>' + esc(mode === "qty" ? fmt(x.qty) + ' ' + t("pcs") : moneyC(x.rev, cur)) + '</span><small>' + Math.round(x.val / tot * 100) + '%</small><small style="text-align:right">' + (mode === "qty" ? esc(moneyC(x.rev, cur)) : fmt(x.qty) + ' ' + esc(t("pcs"))) + '</small></div>';
+      }).join("") + '</div>';
+  }
   function homeView() {
     var h = "";
     if (needSettings()) h += '<div class="banner"><span>' + esc(t("banner")) + '</span><button class="btn" data-tab="settings">' + esc(t("fill")) + '</button></div>';
-    var rsM = inMonth(), psM = pays.filter(function (p) { return (p.date || "").slice(0, 7) === ui.month; });
+    var rsM = live(inMonth()), psM = pays.filter(function (p) { return (p.date || "").slice(0, 7) === ui.month; });
     var led = curList(rsM, psM), all = curList(rows, pays), clients = allClients();
     var debtors = clients.map(function (n) { return [n, ledgerOf(n)]; }).filter(function (x) { return debtsOf(x[1]).length; })
       .sort(function (a, b) { return debtsOf(b[1])[0][3] - debtsOf(a[1])[0][3]; });
@@ -506,18 +598,18 @@ input::placeholder { color: var(--muted); opacity: .8; }
     h += monthStepper();
     h += '<div class="hero"><div class="hero-l">' + esc(t("month_balance", { m: monthLabel(ui.month) })) + '</div>' +
       (led.length ? led.map(function (x) { return '<div class="hero-v">' + esc(moneyC(x[1], x[0])) + '</div>'; }).join("") : '<div class="hero-v">' + esc(moneyC(0, "UZS")) + '</div>') +
-      '<div class="hero-sub"><div><small>' + esc(t("paid")) + '</small><b>' + esc(psM.length ? joinMoney(curList([], psM), 2) : "—") + '</b></div><div><small>' + esc(t("debt")) + '</small><b>' + esc(debtText(led) || moneyC(0, led.length ? led[0][0] : "UZS")) + '</b></div></div></div>';
+      '<div class="hero-sub"><div><small>' + esc(t("paid")) + '</small><b style="color:#9cf0c3">' + esc(psM.length ? curList([], psM).map(function (x) { return "+" + moneyC(x[2], x[0]); }).join("  ") : "—") + '</b></div><div><small>' + esc(t("debt")) + '</small><b style="color:#ffb0a8">' + esc(debtsOf(led).length ? debtsOf(led).map(function (x) { return "−" + moneyC(x[3], x[0]); }).join("  ") : moneyC(0, led.length ? led[0][0] : "UZS")) + '</b></div></div></div>';
     h += '<div class="group"><div class="kv"><span>' + esc(t("total_debt_all")) + '</span><b class="' + (allDebt ? "debt" : "good") + '">' + esc(allDebt || moneyC(0, all.length ? all[0][0] : "UZS")) + '</b></div></div>';
+    if (false) h += '<div class="group"><div class="kv"><span>' + esc(t("reserve", { p: fmt(resPct()) })) + ' · ' + esc(t("reserve_m")) + '</span><b>' + esc(reserveText(psM)) + '</b></div>' +
+      '<div class="kv"><span>' + esc(t("reserve", { p: fmt(resPct()) })) + ' · ' + esc(t("reserve_all")) + '</span><b>' + esc(reserveText(pays)) + '</b></div></div>';
     h += '<div class="tiles"><div><b>' + rsM.length + '</b><small>' + esc(t("st_works")) + '</small></div><div><b>' + Object.keys(activeM).length + '</b><small>' + esc(t("st_clients")) + '</small></div><div><b>' + debtors.length + '</b><small>' + esc(t("st_debtors")) + '</small></div></div>';
+    h += statsHtml(rsM);
     if (debtors.length) {
       h += '<div class="sec"><h2>' + esc(t("debts")) + '</h2></div><div class="group">' + debtors.slice(0, 5).map(function (x) {
         return '<button class="li" data-client="' + esc(x[0]) + '"><span class="li-main"><b>' + esc(x[0]) + '</b></span><span class="li-amt debt">' + esc(debtText(x[1])) + '</span><span class="chev">›</span></button>';
       }).join("") + '</div>';
     }
-    var rc = recent().slice(0, 5);
-    h += '<div class="sec"><h2>' + esc(t("recent")) + '</h2></div>';
-    h += rc.length ? '<div class="group">' + rc.map(function (r) { return liRow(r, true); }).join("") + '</div>' :
-      '<div class="group"><div class="empty">' + esc(t("empty_all")) + '<br><br><button class="btn primary sm" data-tab="add">' + esc(t("add_first")) + '</button></div></div>';
+    if (!rows.length) h += '<div class="group"><div class="empty">' + esc(t("empty_all")) + '<br><br><button class="btn primary sm" data-tab="add">' + esc(t("add_first")) + '</button></div></div>';
     return h;
   }
 
@@ -552,7 +644,7 @@ input::placeholder { color: var(--muted); opacity: .8; }
     h += list.length ? '<div class="group">' + list.map(function (r) { return liRow(r, false); }).join("") + '</div>' : '<div class="group"><div class="empty">' + esc(t("no_works_month")) + '</div></div>';
     h += '<div class="sec"><h2>' + esc(t("payments")) + '</h2><button class="more" data-act="pay-new">+ ' + esc(t("add_pay")) + '</button></div>';
     if (ps.length) h += '<div class="group">' + ps.map(function (p) {
-      return '<button class="li" data-payedit="' + p.id + '"><span class="li-main"><b>' + esc(moneyC(p.amount, p.cur)) + '</b><small>' + esc(dm(p.date) + (p.note ? " · " + p.note : "")) + '</small></span><span class="chev">›</span></button>';
+      return '<button class="li" data-payedit="' + p.id + '"><span class="li-main"><b style="color:var(--good)">' + esc(moneyC(p.amount, p.cur)) + '</b><small>' + esc(dm(p.date) + (p.note ? " · " + p.note : "")) + '</small></span><span class="chev">›</span></button>';
     }).join("") + '</div>';
     if (list.length) {
       var pl = ui.pdfLang || lang;
@@ -571,28 +663,38 @@ input::placeholder { color: var(--muted); opacity: .8; }
     gear: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg>',
     doc: '<svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h7"/></svg>',
     cloud: '<svg viewBox="0 0 24 24"><path d="M7 18a4 4 0 0 1-.5-7.97A5.5 5.5 0 0 1 17 8.5 4.5 4.5 0 0 1 17 18z"/><path d="M12 11v6M9.5 13.5L12 11l2.5 2.5"/></svg>',
+    lock: '<svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>',
     info: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.01"/></svg>',
     auto: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4v16" /></svg>',
     sun: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6L7 7M17 17l1.4 1.4M18.4 5.6L17 7M7 17l-1.4 1.4"/></svg>',
     moon: '<svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg>'
   };
   function settingsView() {
-    var pl = ui.pdfLang || lang;
+    var pl = ui.pdfLang || lang, pg = ui.setPage || "";
     function sg(attr, cur, items) { return '<div class="seg" role="group">' + items.map(function (x) { return '<button type="button" ' + attr + '="' + x[0] + '" aria-pressed="' + (cur === x[0]) + '">' + (x[2] || "") + esc(x[1]) + '</button>'; }).join("") + '</div>'; }
-    function head(ic, txt) { return '<div class="sh2">' + SI[ic] + esc(txt) + '</div>'; }
     function row(ic, label, inner) { return '<label class="srow">' + SI[ic].replace('<svg', '<svg class="ic"') + '<span>' + esc(label) + '</span>' + inner + '</label>'; }
-    return '<div class="labcard"><div><b>' + esc(settings.labName || t("title")) + '</b><small>' + esc(t("lab_sub")) + '</small></div></div>' +
-      head("lab", t("sec_lab")) + '<div class="group">' +
+    function nav(k, ic, label, val) { return '<button type="button" class="srow" data-setpage="' + k + '">' + SI[ic].replace('<svg', '<svg class="ic"') + '<span>' + esc(label) + '</span><span class="val">' + esc(val || "") + '</span><span class="chev">›</span></button>'; }
+    if (!pg) {
+      var thn = { auto: t("th_auto"), light: t("th_light"), dark: t("th_dark") }[themeMode] || "";
+      return '<div class="labcard"><div><b>' + esc(settings.labName || t("title")) + '</b><small>' + esc(t("lab_sub")) + '</small></div></div>' +
+        '<div class="group">' + nav("lab", "lab", t("sec_lab"), settings.labName) + nav("lang", "globe", t("sec_lang"), lang === "ru" ? "Русский" : "O'zbekcha") + nav("mode", "gear", t("sec_mode"), thn) + '</div>' +
+        '<div class="group">' + nav("pdf", "doc", t("sec_pdf"), pl.toUpperCase()) + nav("data", "cloud", t("sec_data"), "") + '</div>' +
+        '<div class="group">' + nav("pin", "lock", t("sec_pin"), pinHash() ? t("pin_on") : t("pin_off")) + nav("about", "info", t("about"), "v2.0") + '</div>';
+    }
+    if (pg === "lab") return '<div class="group">' +
       row("lab", t("lab_name"), '<input id="s-name" autocomplete="off" value="' + esc(settings.labName) + '">') +
       row("phone", t("phone"), '<input id="s-phone" inputmode="tel" autocomplete="off" placeholder="+998 90 000 00 00" value="' + esc(settings.phone) + '">') +
       row("pin", t("address").replace(/\s*\(.*\)/, ""), '<input id="s-addr" autocomplete="off" value="' + esc(settings.address) + '">') + '</div>' +
-      '<button class="btn primary" data-act="save-settings">' + esc(t("save")) + '</button>' +
-      head("globe", t("sec_lang")) + sg("data-lang", lang, [["uz", "O'zbekcha"], ["ru", "Русский"]]) +
-      head("gear", t("sec_mode")) + sg("data-themeset", themeMode, [["auto", t("th_auto"), SI.auto], ["light", t("th_light"), SI.sun], ["dark", t("th_dark"), SI.moon]]) +
-      head("doc", t("sec_pdf")) + '<div class="group"><div class="srow"><span>' + esc(t("pdf_lang")) + '</span><span style="margin-left:auto" class="seg small inline"><button data-pdflang="uz" aria-pressed="' + (pl === "uz") + '">UZ</button><button data-pdflang="ru" aria-pressed="' + (pl === "ru") + '">RU</button></span></div></div><p class="note" style="padding:0 4px">' + esc(t("pdf_note")) + '</p>' +
-      (head("cloud", t("sec_data")) + '<div class="group"><button type="button" class="srow" data-act="backup">' + SI.cloud.replace('<svg', '<svg class="ic"') + '<span>' + esc(t("row_backup")) + '</span><span class="chev">›</span></button>' +
-        '<label class="srow" style="cursor:pointer">' + SI.cloud.replace('<svg', '<svg class="ic"') + '<span>' + esc(t("row_restore")) + '</span><span class="chev">›</span><input id="restore" type="file" accept="application/json,.json" hidden></label></div><p class="note" style="padding:0 4px">' + esc(t("backup_note")) + '</p>') +
-      head("info", t("about")) + '<div class="group"><div class="srow">' + SI.info.replace('<svg', '<svg class="ic"') + '<span>' + esc(t("version")) + '</span><span class="val">v2.0</span></div></div>';
+      '<button class="btn primary" data-act="save-settings">' + esc(t("save")) + '</button>';
+    if (pg === "pin") { var on = !!pinHash(); return '<div class="group">' +
+      (on ? '<button type="button" class="srow" data-pinact="change"><span>' + esc(t("pin_change")) + '</span><span class="chev">›</span></button><button type="button" class="srow" data-pinact="remove" style="color:var(--bad)"><span>' + esc(t("pin_remove")) + '</span></button>'
+        : '<button type="button" class="srow" data-pinact="set"><span>' + esc(t("pin_set")) + '</span><span class="chev">›</span></button>') + '</div><p class="note" style="padding:0 4px">' + esc(t("pin_info")) + '</p>'; }
+    if (pg === "lang") return sg("data-lang", lang, [["uz", "O'zbekcha"], ["ru", "Русский"]]);
+    if (pg === "mode") return sg("data-themeset", themeMode, [["auto", t("th_auto"), SI.auto], ["light", t("th_light"), SI.sun], ["dark", t("th_dark"), SI.moon]]) + '<div class="sh2">' + SI.sun + esc(t("glass_l")) + '</div><div class="group"><div class="gl-demo" style="flex-direction:column;align-items:stretch"><div class="gl-prev"><span>Liquid Glass</span></div><div class="gl-demo" style="padding:0"><small>' + esc(t("glass_clear")) + '</small><input id="g-range" type="range" min="0" max="100" step="1" value="' + glassPct + '"><small>' + esc(t("glass_tint")) + '</small></div></div></div><p class="note" style="padding:0 4px">' + esc(t("glass_note")) + '</p>';
+    if (pg === "pdf") return '<div class="group"><div class="srow"><span>' + esc(t("pdf_lang")) + '</span><span style="margin-left:auto" class="seg small inline"><button data-pdflang="uz" aria-pressed="' + (pl === "uz") + '">UZ</button><button data-pdflang="ru" aria-pressed="' + (pl === "ru") + '">RU</button></span></div></div><p class="note" style="padding:0 4px">' + esc(t("pdf_note")) + '</p>';
+    if (pg === "data") return '<div class="group"><button type="button" class="srow" data-act="backup">' + SI.cloud.replace('<svg', '<svg class="ic"') + '<span>' + esc(t("row_backup")) + '</span><span class="chev">›</span></button>' +
+      '<label class="srow" style="cursor:pointer">' + SI.cloud.replace('<svg', '<svg class="ic"') + '<span>' + esc(t("row_restore")) + '</span><span class="chev">›</span><input id="restore" type="file" accept="application/json,.json" hidden></label></div><p class="note" style="padding:0 4px">' + esc(t("backup_note")) + '</p>';
+    return '<div class="group"><div class="srow">' + SI.info.replace('<svg', '<svg class="ic"') + '<span>' + esc(t("version")) + '</span><span class="val">v2.0</span></div></div>';
   }
   function addView() {
     var h = "";
@@ -668,7 +770,10 @@ input::placeholder { color: var(--muted); opacity: .8; }
     var s2 = '<div class="step"><div><div class="lbl">' + esc(t("jaw")) + '</div><div class="jaws">' + jaws + '</div></div>' + types +
       '<div><div class="lbl"><button type="button" class="btn link" data-act="toggle-teeth" style="padding-left:0">' + esc(d.teethOpen ? t("teeth_hide") : t("teeth_toggle")) + '</button>' +
       (d.teeth.length ? '<span><b>' + esc(teethStr(d.teeth)) + '</b> <button type="button" class="btn link" data-act="clear-teeth">' + esc(t("clear")) + '</button></span>' : '') + '</div>' + teethBlock + '</div></div>';
-    var s3 = '<div class="step">' + priceRow + '<input id="f-note" placeholder="' + esc(t("note")) + '" value="' + esc(d.note) + '">' +
+    var stSel = '<div><div class="lbl">' + esc(t("status_l")) + '</div><div class="stbtns">' + STATUSES.map(function (k) {
+      return '<button type="button" class="ty ' + k + '" data-fstatus="' + k + '" aria-pressed="' + ((d.status || "progress") === k) + '">' + esc(t("st_" + k)) + '</button>';
+    }).join("") + '</div></div>';
+    var s3 = '<div class="step">' + priceRow + stSel + '<input id="f-note" placeholder="' + esc(t("note")) + '" value="' + esc(d.note) + '">' +
       '<div class="acts"><span class="sum" id="f-sum"></span>' + curBtns + '</div></div>';
     var foot;
     if (editing) {
@@ -812,8 +917,8 @@ input::placeholder { color: var(--muted); opacity: .8; }
   }
   function makePdf() {
     if (ui.busy || !downloads) return;
-    if (needSettings()) { ui.tab = "settings"; render(); window.scrollTo(0, 0); toast(t("t_need_set")); return; }
-    var list = inMonth().filter(function (r) { return r.doctor === ui.client; }).sort(byOrder);
+    if (needSettings()) { ui.tab = "settings"; ui.setPage = "lab"; render(); window.scrollTo(0, 0); toast(t("t_need_set")); return; }
+    var list = live(inMonth()).filter(function (r) { return r.doctor === ui.client; }).sort(byOrder);
     if (!list.length) return;
     ui.busy = true; render();
     var doctor = ui.client, L = ui.pdfLang || lang;
@@ -828,14 +933,80 @@ input::placeholder { color: var(--muted); opacity: .8; }
       .then(function () { ui.busy = false; render(); });
   }
 
+  function askAi() {
+    var q = ((($("#ai-q") || {}).value) || ui.aiQ || "").trim(), out = $("#ai-out"); if (!q || ui.aiBusy || !out) return;
+    ui.aiQ = q; ui.aiBusy = true; out.textContent = t("ai_busy");
+    var data = { lab: settings.labName, month: ui.month, reservePct: resPct(), clients: allClients().map(function (n) {
+      var ms = monthOf(n), ps = pays.filter(function (p) { return p.doctor === n && (p.date || "").slice(0, 7) === ui.month; });
+      return { doctor: n, monthWorks: ms.map(function (r) { return { patient: r.patient, type: typeLabel("uz", r.type), qty: r.qty, price: r.price, cur: curOf(r), date: r.date }; }),
+        monthPaid: curList([], ps).map(function (x) { return x[2] + " " + x[0]; }), totalDebtAllMonths: debtsOf(ledgerOf(n)).map(function (x) { return x[3] + " " + x[0]; }) };
+    }) };
+    return C.use("sample").then(function (sample) {
+      if (!sample) throw new Error("na");
+      return sample("Sen tish protez laboratoriyasi hisob-kitob yordamchisisan. Javobni foydalanuvchi tilida (" + (lang === "ru" ? "ruscha" : "o'zbekcha lotin") + "), qisqa va aniq ber. Faqat quyidagi ma'lumotdan foydalan, raqam to'qima.\n\nMa'lumot (JSON):\n" + JSON.stringify(data) + "\n\nSavol: " + q,
+        { onText: function (x) { ui.aiOut = x.text; var o = $("#ai-out"); if (o) o.textContent = x.text; }, cache: false });
+    }).then(function (r) { ui.aiOut = r.text; var o = $("#ai-out"); if (o) o.textContent = r.text; })
+      .catch(function () { var o = $("#ai-out"); if (o) o.textContent = t("ai_fail"); })
+      .then(function () { ui.aiBusy = false; });
+  }
+  /* ---------- PIN lock (this device only) ---------- */
+  var LS_PIN = "protez-hisob-pin-v1", lk = { mode: "", buf: "", first: "", then: "" };
+  function pinHash() { try { return localStorage.getItem(LS_PIN) || ""; } catch (e) { return ""; } }
+  function h32(str) { var h = 5381; for (var i = 0; i < str.length; i++) h = ((h << 5) + h + str.charCodeAt(i)) | 0; return "f" + (h >>> 0).toString(16); }
+  function hashPin(p) {
+    var x = "protez|" + p + "|hisob";
+    if (window.crypto && crypto.subtle && window.TextEncoder) return crypto.subtle.digest("SHA-256", new TextEncoder().encode(x)).then(function (b) { return Array.prototype.map.call(new Uint8Array(b), function (v) { return ("0" + v.toString(16)).slice(-2); }).join(""); }, function () { return h32(x); });
+    return Promise.resolve(h32(x));
+  }
+  function lockEl() { var e = document.getElementById("lock"); if (!e) { e = document.createElement("div"); e.id = "lock"; e.className = "lock"; e.hidden = true; document.body.appendChild(e); } return e; }
+  function lockOpen(mode, then) { lk.mode = mode; lk.buf = ""; lk.first = ""; lk.then = then || ""; lockDraw(); lockEl().hidden = false; }
+  function lockClose() { lk.mode = ""; lockEl().hidden = true; }
+  function lockDraw() {
+    var title = { unlock: "pin_enter", old: "pin_old", new: "pin_new", again: "pin_again", off: "pin_old" }[lk.mode];
+    var keys = ["1", "2", "3", "4", "5", "6", "7", "8", "9"].map(function (k) { return '<button type="button" data-pk="' + k + '">' + k + '</button>'; }).join("");
+    var cancel = lk.mode !== "unlock" ? '<button type="button" class="ghost" data-pk="x">' + esc(t("pin_cancel")) + '</button>' : '<span></span>';
+    lockEl().innerHTML = '<h2>' + esc(settings.labName || t("title")) + '</h2><div>' + esc(t(title)) + '</div><div class="pdots" id="dots">' + [0, 1, 2, 3].map(function (i) { return '<i class="' + (i < lk.buf.length ? "on" : "") + '"></i>'; }).join("") + '</div>' +
+      '<div class="pad">' + keys + cancel + '<button type="button" data-pk="0">0</button><button type="button" class="ghost" data-pk="d">⌫</button></div>';
+  }
+  function lockWrong(msg) { lk.buf = ""; lockDraw(); var d = document.getElementById("dots"); if (d) d.classList.add("shake"); toast(msg); }
+  function lockDone() {
+    var code = lk.buf;
+    if (lk.mode === "unlock" || lk.mode === "old" || lk.mode === "off") {
+      hashPin(code).then(function (hh) {
+        if (hh !== pinHash()) return lockWrong(t("pin_wrong"));
+        if (lk.mode === "unlock") return lockClose();
+        if (lk.mode === "off") { try { localStorage.removeItem(LS_PIN); } catch (e) {} lockClose(); toast(t("pin_removed")); return render(); }
+        lk.mode = "new"; lk.buf = ""; lockDraw();
+      });
+    } else if (lk.mode === "new") { lk.first = code; lk.mode = "again"; lk.buf = ""; lockDraw(); }
+    else if (lk.mode === "again") {
+      if (code !== lk.first) { lk.mode = "new"; return lockWrong(t("pin_mismatch")); }
+      hashPin(code).then(function (hh) { try { localStorage.setItem(LS_PIN, hh); } catch (e) {} lockClose(); toast(t("pin_saved")); render(); });
+    }
+  }
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest("[data-pk]"); if (!b || !lk.mode) return;
+    var k = b.dataset.pk;
+    if (k === "x") return lockClose();
+    if (k === "d") { lk.buf = lk.buf.slice(0, -1); return lockDraw(); }
+    if (lk.buf.length >= 4) return;
+    lk.buf += k; lockDraw();
+    if (lk.buf.length === 4) setTimeout(lockDone, 120);
+  });
+  document.addEventListener("visibilitychange", function () {
+    if (document.hidden) lk.away = Date.now();
+    else if (pinHash() && !lk.mode && lk.away && Date.now() - lk.away > 60000) lockOpen("unlock");
+  });
+  function initLock() { if (pinHash()) lockOpen("unlock"); }
+
   /* ---------- events ---------- */
-  function go(tab) { ui.sheet = null; ui.tab = tab; render(); window.scrollTo(0, 0); }
+  function go(tab) { ui.sheet = null; ui.tab = tab; if (tab !== "settings") ui.setPage = ""; render(); window.scrollTo(0, 0); }
   function shiftMonth(n) {
     var p = ui.month.split("-").map(Number), dt = new Date(p[0], p[1] - 1 + n, 1);
     ui.month = dt.getFullYear() + "-" + pad(dt.getMonth() + 1); ui.editId = ""; ui.pendingDel = false;
     ui.draft = newDraft(ui.draft.doctor, null); render();
   }
-  $("#back").addEventListener("click", function () { ui.client = ""; render(); window.scrollTo(0, 0); });
+  $("#back").addEventListener("click", function () { if (ui.tab === "settings" && ui.setPage) { ui.setPage = ""; render(); window.scrollTo(0, 0); return; } ui.client = ""; render(); window.scrollTo(0, 0); });
   function applyAutoPrice(slot) {
     var d = ui.draft; slot = slot || "";
     var ty = d["type" + slot];
@@ -879,6 +1050,10 @@ input::placeholder { color: var(--muted); opacity: .8; }
       lang = el.dataset.lang; try { localStorage.setItem(LS_LANG, lang); } catch (x) {} return render();
     }
     if ((el = tg.closest("[data-client]"))) { ui.client = el.dataset.client; ui.tab = "report"; ui.q = ""; render(); return window.scrollTo(0, 0); }
+    if ((el = tg.closest("[data-aiq]"))) {
+      var qs = { 1: ["Kim eng ko'p qarzdor? Qisqa ro'yxat ber.", "Кто больше всех должен? Короткий список."], 2: ["Shu oy bo'yicha qisqa xulosa yoz: ishlar, to'lovlar, qarzlar.", "Кратко подведи итоги месяца: работы, оплаты, долги."], 3: ["Eng katta qarzdor doktorga muloyim eslatma xabari yoz.", "Напиши вежливое напоминание о долге врачу с самым большим долгом."] };
+      ui.aiQ = qs[el.dataset.aiq][lang === "ru" ? 1 : 0]; var qi = $("#ai-q"); if (qi) qi.value = ui.aiQ; return askAi();
+    }
     if ((el = tg.closest("[data-mshift]"))) return shiftMonth(Number(el.dataset.mshift));
     if ((el = tg.closest("[data-hmode]"))) { ui.hmode = el.dataset.hmode; return render(); }
     if (tg.closest("[data-payclose]")) { ui.paySheet = null; return render(); }
@@ -887,12 +1062,22 @@ input::placeholder { color: var(--muted); opacity: .8; }
       var pp = pays.filter(function (x) { return x.id === el.dataset.payedit; })[0]; if (!pp) return;
       ui.paySheet = { id: pp.id, doctor: pp.doctor, amount: pp.amount, cur: pp.cur === "USD" ? "USD" : "UZS", date: pp.date, note: pp.note || "", createdAt: pp.createdAt, sure: false }; return render();
     }
-    if ((el = tg.closest("[data-tab]"))) { if (ui.editId && el.dataset.tab !== "add") { ui.editId = ""; ui.pendingDel = false; ui.draft = newDraft(ui.doctor, null); ui.returnTab = "add"; } if (el.dataset.tab === "report" && ui.tab === "report") ui.client = ""; return go(el.dataset.tab); }
+    if ((el = tg.closest("[data-pinact]"))) { var pa = el.dataset.pinact; return lockOpen(pa === "set" ? "new" : pa === "change" ? "old" : "off"); }
+    if ((el = tg.closest("[data-setpage]"))) { ui.setPage = el.dataset.setpage; render(); window.scrollTo(0, 0); return; }
+    if ((el = tg.closest("[data-tab]"))) { if (el.dataset.tab === "settings" && el.closest(".banner")) ui.setPage = "lab"; else if (el.dataset.tab === "settings" && ui.tab === "settings") ui.setPage = ""; if (ui.editId && el.dataset.tab !== "add") { ui.editId = ""; ui.pendingDel = false; ui.draft = newDraft(ui.doctor, null); ui.returnTab = "add"; } if (el.dataset.tab === "report" && ui.tab === "report") ui.client = ""; return go(el.dataset.tab); }
     if ((el = tg.closest("[data-pdflang]"))) { ui.pdfLang = el.dataset.pdflang; try { localStorage.setItem(LS_PDFL, ui.pdfLang); } catch (x) {} return render(); }
     if ((el = tg.closest("[data-pickdoc]"))) { ui.draft.doctor = el.dataset.pickdoc; syncDocCur(); applyAutoPrice(); return render(); }
     if ((el = tg.closest("[data-dcur]"))) { var dc = ui.draft; dc.cur = el.dataset.dcur; dc.curTouched = true; return render(); }
     if ((el = tg.closest("[data-qty]"))) {
       var dq = ui.draft; dq.qty = Math.max(1, (Number(dq.qty) || 1) + Number(el.dataset.qty)); dq.qtyTouched = true; return render();
+    }
+    if ((el = tg.closest("[data-statmode]"))) { ui.statMode = el.dataset.statmode; return render(); }
+    if ((el = tg.closest("[data-statcur]"))) { ui.statCur = el.dataset.statcur; return render(); }
+    if ((el = tg.closest("[data-fstatus]"))) { ui.draft.status = el.dataset.fstatus; return render(); }
+    if ((el = tg.closest("[data-status]"))) {
+      var sr = rows.filter(function (x) { return x.id === el.dataset.status; })[0]; if (!sr) return;
+      var ns = STATUSES[(STATUSES.indexOf(stOf(sr)) + 1) % 3];
+      return saveRow(Object.assign({}, sr, { status: ns }));
     }
     if ((el = tg.closest("[data-jaw]"))) {
       var dj = ui.draft, j = el.dataset.jaw; dj.jaw = dj.jaw === j ? "" : j;
@@ -920,7 +1105,7 @@ input::placeholder { color: var(--muted); opacity: .8; }
       ui.editId = r.id; ui.pendingDel = false;
       var known = TYPE_KEYS.indexOf(r.type) >= 0 || distinct("type").indexOf(r.type) >= 0;
       ui.draft = { id: r.id, doctor: r.doctor, patient: r.patient, jaw: r.jaw || "", teeth: (r.teeth || []).slice(), teethOpen: (r.teeth || []).length > 0, type: r.type, custom: !known && !!r.type, qty: r.qty, qtyTouched: true, price: r.price, date: r.date, createdAt: r.createdAt,
-        cur: curOf(r), curTouched: true, note: r.note || "", typeUp: "", customUp: false, priceUp: "", typeLow: "", customLow: false, priceLow: "" };
+        cur: curOf(r), curTouched: true, note: r.note || "", status: stOf(r), typeUp: "", customUp: false, priceUp: "", typeLow: "", customLow: false, priceLow: "" };
       return go("add");
     }
     var a = tg.closest("[data-act]"); if (!a) return;
@@ -948,6 +1133,7 @@ input::placeholder { color: var(--muted); opacity: .8; }
       var id = ui.editId;
       return removeRow(id).then(function () { toast(t("t_deleted")); endEdit(); });
     }
+    if (act === "ai-ask") return askAi();
     if (act === "backup") {
       var bn = "hisob-zaxira-" + today() + ".json", bb = new Blob([JSON.stringify({ v: 2, rows: rows, pays: pays, settings: settings }, null, 1)], { type: "application/json" });
       if (!downloads) return download(bn, bb);
@@ -955,12 +1141,14 @@ input::placeholder { color: var(--muted); opacity: .8; }
         function (er) { if (!er || er.code !== "declined") toast(t("t_fail") + " (" + ((er && er.code) || "!") + ")"); });
     }
     if (act === "save-settings") {
-      var s = { labName: $("#s-name").value.trim(), phone: $("#s-phone").value.trim(), address: $("#s-addr").value.trim(), cur: settings.cur };
-      return saveSettings(s).then(function () { toast(t("t_set_saved")); render(); });
+      var s = { labName: $("#s-name").value.trim(), phone: $("#s-phone").value.trim(), address: $("#s-addr").value.trim(), cur: settings.cur, reservePct: settings.reservePct };
+      return saveSettings(s).then(function () { toast(t("t_set_saved")); ui.setPage = ""; render(); });
     }
   });
   document.addEventListener("input", function (e) {
     var id = e.target.id, d = ui.draft;
+    if (id === "g-range") { glassPct = Number(e.target.value); applyGlass(); try { localStorage.setItem(LS_GLASS, String(glassPct)); } catch (x) {} return; }
+    if (id === "ai-q") { ui.aiQ = e.target.value; return; }
     if (id === "q") { ui.q = e.target.value; var l = $("#lst"); if (l) l.innerHTML = listHtml(); return; }
     if (id === "p-amount" || id === "p-date" || id === "p-note") { if (ui.paySheet) ui.paySheet[id === "p-amount" ? "amount" : id === "p-date" ? "date" : "note"] = e.target.value; return; }
     if (id === "f-doctor") d.doctor = e.target.value;
@@ -1034,13 +1222,13 @@ input::placeholder { color: var(--muted); opacity: .8; }
       var mk = function (jaw, ty, pr, k) {
         return { id: uid() + k, doctor: doctor, patient: patient, jaw: jaw,
           teeth: d.teeth.filter(function (n) { return jaw === "up" ? n < 30 : n >= 30; }), type: ty.trim(),
-          qty: 1, price: Number(pr) || 0, cur: d.cur, note: note, date: d.date || today(), createdAt: now0 + (k === "b" ? 1 : 0) };
+          qty: 1, price: Number(pr) || 0, cur: d.cur, note: note, status: d.status || "progress", date: d.date || today(), createdAt: now0 + (k === "b" ? 1 : 0) };
       };
       r = mk("up", d.typeUp, d.priceUp, "a"); extraRows.push(mk("low", d.typeLow, d.priceLow, "b"));
     } else {
       r = {
         id: d.id || uid(), doctor: doctor, patient: patient, jaw: d.jaw, teeth: d.teeth.slice(), type: type,
-        qty: Math.max(1, Number(d.qty) || 1), price: Number(d.price) || 0, cur: d.cur, note: note, date: d.date || today(), createdAt: d.createdAt || Date.now()
+        qty: Math.max(1, Number(d.qty) || 1), price: Number(d.price) || 0, cur: d.cur, note: note, status: d.status || "progress", date: d.date || today(), createdAt: d.createdAt || Date.now()
       };
     }
     var wasEdit = !!d.id, back = wasEdit ? (ui.returnTab || "add") : "add";
@@ -1087,6 +1275,7 @@ input::placeholder { color: var(--muted); opacity: .8; }
     }, function () { setReady = true; render(); });
   }
   render();
+  initLock();
   if (inClaude) {
     C.use("downloads").then(function (x) { downloads = x || null; render(); }, function () {});
     C.use("db").then(function (x) { if (x) startDb(x); else startLocal(); }, startLocal);
