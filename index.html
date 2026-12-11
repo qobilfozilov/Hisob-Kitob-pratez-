@@ -298,7 +298,7 @@ html.inapp .top { padding-top: 96px; }
       t_added: "Qo'shildi", t_saved: "Saqlandi", t_deleted: "O'chirildi", t_type: "Ish turini tanlang", t_set_saved: "Sozlamalar saqlandi",
       t_pdf_ok: "PDF tayyor. Doktorga Telegram yoki boshqa ilova orqali yuboring.", t_pdf_fail: "PDF saqlanmadi", t_need_set: "Avval laboratoriya nomi va telefon raqamini kiriting.",
       t_restored: "Tiklandi: {n} ta ish", t_bad_file: "Zaxira fayli noto'g'ri", t_fail: "Saqlanmadi",
-      p_doc_title: "Hisob-kitob", p_doctor: "Doktor / klinika", p_period: "Davr", p_date: "Hisob sanasi", p_qty_total: "Jami ishlar soni: {n} dona", p_total: "Oy uchun jami to'lov", p_phone: "Tel", p_file: "Hisob", p_who: "doktor"
+      p_doc_title: "Hisob-kitob", p_doctor: "Doktor / klinika", p_period: "Davr", p_date: "Hisob sanasi", p_qty_total: "Jami ishlar soni: {n} dona", p_total: "Oy uchun jami to'lov", p_sum: "Jami:", p_phone: "Tel", p_file: "Hisob", p_who: "doktor"
     },
     ru: {
       months: ["Январь", "Февраль", "Март", "Апрель", "Май", "Июнь", "Июль", "Август", "Сентябрь", "Октябрь", "Ноябрь", "Декабрь"],
@@ -336,7 +336,7 @@ html.inapp .top { padding-top: 96px; }
       t_added: "Добавлено", t_saved: "Сохранено", t_deleted: "Удалено", t_type: "Выберите вид работы", t_set_saved: "Настройки сохранены",
       t_pdf_ok: "PDF готов. Отправьте его врачу через Telegram или другое приложение.", t_pdf_fail: "PDF не сохранён", t_need_set: "Сначала введите название лаборатории и телефон.",
       t_restored: "Восстановлено работ: {n}", t_bad_file: "Файл резервной копии повреждён", t_fail: "Не сохранено",
-      p_doc_title: "Счёт", p_doctor: "Врач / клиника", p_period: "Период", p_date: "Дата счёта", p_qty_total: "Всего работ: {n} шт.", p_total: "Итого к оплате за месяц", p_phone: "Тел", p_file: "Schet", p_who: "vrach"
+      p_doc_title: "Счёт", p_doctor: "Врач / клиника", p_period: "Период", p_date: "Дата счёта", p_qty_total: "Всего работ: {n} шт.", p_total: "Итого к оплате за месяц", p_sum: "Итого:", p_phone: "Тел", p_file: "Schet", p_who: "vrach"
     }
   };
   var REM_KEYS = ["qisman", "toliq", "bioplast", "termoplast", "kapalak", "bugel", "attachment", "tamir", "qoshiq"];
@@ -884,6 +884,14 @@ html.inapp .top { padding-top: 96px; }
       }
       y += rh; ctx.strokeStyle = "#ddd"; ctx.lineWidth = 0.7; ctx.beginPath(); ctx.moveTo(M, y); ctx.lineTo(W - M, y); ctx.stroke();
       qtySum += Number(r.qty) || 0;
+    });
+    if (y + 16 + tots.length * 30 > H - M) newPage();
+    y += 12;
+    tots.forEach(function (tc, k) {
+      var yy = y + 20 + k * 30;
+      ctx.fillStyle = INK; ctx.textAlign = "right"; ctx.font = "700 18px " + FONT;
+      ctx.fillText(moneyC(tc[1], tc[0]), W - M, yy);
+      if (k === 0) { ctx.font = "600 14px " + FONT; ctx.fillStyle = MUT; var tw = ctx.measureText(moneyC(tc[1], tc[0])).width; ctx.font = "700 18px " + FONT; tw = ctx.measureText(moneyC(tc[1], tc[0])).width; ctx.font = "600 14px " + FONT; ctx.textAlign = "right"; ctx.fillText(tr(L, "p_sum"), W - M - tw - 14, yy); }
     });
     pages.forEach(function (c, i) {
       var g = c.getContext("2d"); g.setTransform(S, 0, 0, S, 0, 0); g.textAlign = "center"; g.fillStyle = "#777"; g.font = "400 11px " + FONT;
