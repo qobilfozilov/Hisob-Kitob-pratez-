@@ -295,6 +295,8 @@ html.inapp .top { padding-top: 96px; }
 .lg-l { width: 64px; height: 64px; }
 .lg-e { display: grid; place-items: center; background: var(--soft); color: var(--accent); } .lg-e svg { width: 30px; height: 30px; }
 .labbar { display: flex; align-items: center; gap: 12px; padding: 0 4px; } .labbar b { font-size: 19px; letter-spacing: -.01em; overflow-wrap: anywhere; }
+.toplogo { position: absolute; right: calc(var(--gut) + 2px); top: max(8px, env(safe-area-inset-top, 0px)); height: 64px; max-width: 46%; object-fit: contain; object-position: right center; }
+.toplogo[hidden] { display: none; }
 /* ---- iOS Settings uslubi: keng hoshiya, katta yumaloq kartalar, tizim shrifti, switch ---- */
 :root { --font-ui: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", system-ui, "Helvetica Neue", Arial, sans-serif; --gut: 20px; }
 html { -webkit-text-size-adjust: 100%; }
@@ -325,7 +327,7 @@ h1 { font-size: 34px; letter-spacing: -.026em; }
 </style>
 
 <div class="wrap">
-  <div class="top"><div class="kicker" id="kicker"></div><button class="back" id="back" hidden></button><h1 id="title"></h1></div>
+  <div class="top"><div class="kicker" id="kicker"></div><button class="back" id="back" hidden></button><h1 id="title"></h1><img id="toplogo" class="toplogo" alt="" hidden></div>
   <div id="view"><p class="note">…</p></div>
 </div>
 <nav class="nav" id="nav"></nav>
@@ -605,6 +607,7 @@ h1 { font-size: 34px; letter-spacing: -.026em; }
     document.documentElement.lang = lang;
     var inClient = ui.tab === "report" && ui.client;
     $("#kicker").textContent = settings.labName || t("title");
+    var tl = $("#toplogo"); if (tl) { var showL = ui.tab === "home" && !!settings.logo; tl.hidden = !showL; if (showL && tl.getAttribute("src") !== settings.logo) tl.src = settings.logo; }
     $("#title").textContent = inClient ? ui.client : t("ttl_" + ui.tab);
     var inSet = ui.tab === "settings" && !!ui.setPage;
     if (inSet) $("#title").textContent = t({ lab: "sec_lab", lang: "sec_lang", mode: "sec_mode", pdf: "sec_pdf", data: "sec_data", about: "about", pin: "sec_pin", notes: "sec_notes", price: "sec_price", g_lab: "sg_lab", g_look: "sg_look", g_sec: "sg_sec", g_data: "sg_data" }[ui.setPage]);
@@ -674,7 +677,6 @@ h1 { font-size: 34px; letter-spacing: -.026em; }
     var activeM = {}; rsM.forEach(function (r) { activeM[r.doctor] = 1; });
     var allDebt = debtText(all);
     h += monthStepper();
-    if (settings.logo) h += '<div class="labbar"><img class="lg" src="' + settings.logo + '" alt=""><b>' + esc(settings.labName || "") + '</b></div>';
     h += '<div class="hero"><div class="hero-l">' + esc(t("month_balance", { m: monthLabel(ui.month) })) + '</div>' +
       (led.length ? led.map(function (x) { return '<div class="hero-v">' + esc(moneyC(x[1], x[0])) + '</div>'; }).join("") : '<div class="hero-v">' + esc(moneyC(0, "UZS")) + '</div>') +
       '<div class="hero-sub"><div><small>' + esc(t("paid")) + '</small><b style="color:#9cf0c3">' + esc(psM.length ? curList([], psM).map(function (x) { return "+" + moneyC(x[2], x[0]); }).join("  ") : "—") + '</b></div><div><small>' + esc(t("debt")) + '</small><b style="color:#ffb0a8">' + esc(debtsOf(led).length ? debtsOf(led).map(function (x) { return "−" + moneyC(x[3], x[0]); }).join("  ") : moneyC(0, led.length ? led[0][0] : "UZS")) + '</b></div></div></div>';
@@ -762,7 +764,7 @@ h1 { font-size: 34px; letter-spacing: -.026em; }
     if (!pg) {
       var thn = { auto: t("th_auto"), light: t("th_light"), dark: t("th_dark") }[themeMode] || "";
       return '<div class="labcard">' + (settings.logo ? '<img class="lg" src="' + settings.logo + '" alt="">' : '') + '<div><b>' + esc(settings.labName || t("title")) + '</b><small>' + esc(t("lab_sub")) + '</small></div></div>' +
-        '<div class="group">' + nav("g_lab", "lab", t("sg_lab"), settings.labName) + nav("g_look", "gear", t("sg_look"), (lang === "ru" ? "Русский" : "O'zbekcha") + " · " + thn) + nav("g_sec", "lock", t("sg_sec"), pinHash() ? t("pin_on") : t("pin_off")) + nav("g_data", "cloud", t("sg_data"), "v38") + '</div>';
+        '<div class="group">' + nav("g_lab", "lab", t("sg_lab"), settings.labName) + nav("g_look", "gear", t("sg_look"), (lang === "ru" ? "Русский" : "O'zbekcha") + " · " + thn) + nav("g_sec", "lock", t("sg_sec"), pinHash() ? t("pin_on") : t("pin_off")) + nav("g_data", "cloud", t("sg_data"), "v39") + '</div>';
     }
     if (pg === "g_lab") {
       var lgb = '<div class="group"><div class="srow" style="min-height:84px">' + (settings.logo ? '<img class="lg lg-l" src="' + settings.logo + '" alt="">' : '<span class="lg lg-l lg-e">' + SI.lab + '</span>') +
@@ -806,7 +808,7 @@ h1 { font-size: 34px; letter-spacing: -.026em; }
     if (pg === "pdf") return '<div class="group"><div class="srow"><span>' + esc(t("pdf_lang")) + '</span><span style="margin-left:auto" class="seg small inline"><button data-pdflang="uz" aria-pressed="' + (pl === "uz") + '">UZ</button><button data-pdflang="ru" aria-pressed="' + (pl === "ru") + '">RU</button></span></div></div><p class="note" style="padding:0 4px">' + esc(t("pdf_note")) + '</p>';
     if (pg === "data") return '<div class="group"><button type="button" class="srow" data-act="backup">' + SI.cloud.replace('<svg', '<svg class="ic"') + '<span>' + esc(t("row_backup")) + '</span><span class="chev">›</span></button>' +
       '<label class="srow" style="cursor:pointer">' + SI.cloud.replace('<svg', '<svg class="ic"') + '<span>' + esc(t("row_restore")) + '</span><span class="chev">›</span><input id="restore" type="file" accept="application/json,.json" hidden></label></div><p class="note" style="padding:0 4px">' + esc(t("backup_note")) + '</p>';
-    return '<div class="group"><div class="srow">' + SI.info.replace('<svg', '<svg class="ic"') + '<span>' + esc(t("version")) + '</span><span class="val">v38</span></div></div>';
+    return '<div class="group"><div class="srow">' + SI.info.replace('<svg', '<svg class="ic"') + '<span>' + esc(t("version")) + '</span><span class="val">v39</span></div></div>';
   }
   function addView() {
     var h = "";
