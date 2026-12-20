@@ -1,0 +1,18 @@
+<!doctype html><html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kurs sinovi</title>
+<style>body{font:16px system-ui;margin:0;padding:20px;background:#f4f5f7;color:#111}h1{font-size:20px}button{font-size:17px;padding:14px 20px;border:0;border-radius:12px;background:#2563c9;color:#fff;width:100%}.box{background:#fff;border-radius:14px;padding:14px;margin-top:14px;white-space:pre-wrap;word-break:break-word}.ok{color:#117a43;font-weight:700}.bad{color:#b3372c;font-weight:700}</style></head><body>
+<h1>USD → UZS kurs sinovi</h1>
+<button id="go">Sinash</button>
+<div class="box" id="out">Tugmani bosing…</div>
+<script>
+var tests=[["Markaziy bank (cbu.uz)","https://cbu.uz/oz/arkhiv-kursov-valyut/json/USD/"],["Markaziy bank (ru)","https://cbu.uz/ru/arkhiv-kursov-valyut/json/USD/"]];
+document.getElementById("go").onclick=async function(){
+ var o=document.getElementById("out");o.textContent="Tekshirilmoqda…\n";
+ o.textContent+="Sahifa manzili: "+location.href+"\n\n";
+ for(var i=0;i<tests.length;i++){
+  try{var r=await fetch(tests[i][1],{cache:"no-store"});var j=await r.json();var x=Array.isArray(j)?j[0]:j;
+   o.innerHTML+='<span class="ok">✓ '+tests[i][0]+'</span>\nKurs: '+x.Rate+' so\'m ('+x.Date+')\n\n';}
+  catch(e){o.innerHTML+='<span class="bad">✗ '+tests[i][0]+'</span>\nXato: '+e.message+'\n\n';}
+ }
+ o.innerHTML+="Natijani (✓ yoki ✗ va xato matnini) Claude'ga yozing.";
+};
+</script></body></html>
