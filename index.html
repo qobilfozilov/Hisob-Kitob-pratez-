@@ -199,6 +199,55 @@ input::placeholder { color: var(--muted); opacity: .8; }
 .fab svg { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; }
 .fab[hidden] { display: none; }
 .fxline { text-align: center; font-size: 12.5px; color: var(--muted); margin: -4px 0 12px; }
+.saveerr { position: fixed; top: 0; left: 0; right: 0; z-index: 400; background: var(--bad); color: #fff; padding: calc(env(safe-area-inset-top, 0px) + 10px) 14px 10px; display: flex; gap: 10px; align-items: center; font-weight: 600; font-size: 14px; }
+.saveerr span { flex: 1; }
+.saveerr button { background: #fff; color: var(--bad); border: 0; border-radius: 10px; padding: 8px 12px; font-weight: 700; }
+.bars { display: flex; align-items: flex-end; gap: 6px; height: 150px; }
+.bar { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 4px; background: none; border: 0; padding: 0; color: var(--muted); height: 100%; }
+.bar i { width: 100%; max-width: 34px; border-radius: 6px 6px 3px 3px; background: var(--surface-2); display: block; }
+.bar.on i { background: var(--accent); } .bar.on span { color: var(--accent); font-weight: 700; }
+.bar small { font-size: 10.5px; } .bar span { font-size: 11.5px; }
+.stat-row.rank { width: 100%; background: none; border: 0; border-top: 1px solid var(--line); text-align: left; color: inherit; font: inherit; }
+.stat-row.rank:first-child { border-top: 0; }
+.rk { font-style: normal; display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--surface-2); color: var(--muted); font-size: 12px; margin-right: 8px; }
+.dsum small.good { color: var(--good); font-weight: 700; } .dsum small.debt { color: var(--bad); font-weight: 700; }
+#hbody { display: contents; }
+#hbody[hidden] { display: none; }
+#hres { display: flex; flex-direction: column; gap: 14px; }
+#hres:empty { display: none; }
+/* home v61 */
+.hsearch { position: absolute; left: calc(var(--gut, 16px) + 2px); right: calc(var(--gut, 16px) + 54px); top: max(10px, env(safe-area-inset-top, 0px)); height: 42px; z-index: 2; }
+.hsearch[hidden] { display: none; }
+.bell.sbtn { right: calc(var(--gut) + 54px); }
+.hsx { position: absolute; right: 6px; top: 6px; width: 30px; height: 30px; border: 0; border-radius: 50%; background: transparent; color: var(--muted, #888); font-size: 15px; cursor: pointer; }
+.hsearch input { padding-right: 38px; }
+.hsearch input::-webkit-search-cancel-button { display: none; }
+.hsearch input { height: 42px; border-radius: 21px; padding-left: 36px; box-shadow: var(--shadow); }
+.top.hasbell { padding-top: calc(max(8px, env(safe-area-inset-top, 0px)) + 54px); }
+.top.hasbell .toplogo { top: calc(max(8px, env(safe-area-inset-top, 0px)) + 54px); right: calc(var(--gut, 16px) + 2px); height: 72px; }
+.top.hasbell.hasl { min-height: calc(max(8px, env(safe-area-inset-top, 0px)) + 54px + 84px); }
+.tiles { gap: 8px; }
+.tiles > button, .tiles > div { border-radius: 20px; padding: 8px 12px; }
+.tiles b { font-size: 18px; line-height: 1.15; }
+.tiles small { font-size: 11.5px; }
+.tiles .pgn { font-size: 10.5px; }
+.hcards { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 calc(var(--gut, 16px) * -1); padding: 2px var(--gut, 16px) 6px; scroll-padding-left: var(--gut, 16px); scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.hcards::-webkit-scrollbar { display: none; }
+.hc { flex: 0 0 152px; scroll-snap-align: start; min-height: 144px; border: 0; border-radius: 26px; padding: 14px; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; text-align: left; color: var(--ink); font: inherit; box-shadow: var(--shadow); cursor: pointer; }
+.hc b { font-size: 16px; font-weight: 700; letter-spacing: -.01em; }
+.hc .hi { width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; color: #fff; }
+.hc .hi svg { width: 30px; height: 30px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.hc:active { transform: scale(.97); }
+.hc1 { background: linear-gradient(145deg, #e3ecff, #cfdfff); } .hc1 .hi { background: linear-gradient(145deg, #1d3f9e, #2f5fd0); }
+.hc2 { background: linear-gradient(145deg, #e6f0ff, #d3e4ff); } .hc2 .hi { background: linear-gradient(145deg, #2456c4, #3d7be6); }
+.hc3 { background: linear-gradient(145deg, #eaf3ff, #d9eaff); } .hc3 .hi { background: linear-gradient(145deg, #2f6fe0, #4f9cf5); }
+.hc4 { background: linear-gradient(145deg, #eef6ff, #e0efff); } .hc4 .hi { background: linear-gradient(145deg, #3a86eb, #63b0f8); }
+:root[data-theme="dark"] .hc1, :root[data-theme="dark"] .hc2, :root[data-theme="dark"] .hc3, :root[data-theme="dark"] .hc4 { color: #eaf1ff; }
+:root[data-theme="dark"] .hc1 { background: linear-gradient(145deg, #1b2a52, #17234a); } :root[data-theme="dark"] .hc2 { background: linear-gradient(145deg, #1d2f5c, #192850); }
+:root[data-theme="dark"] .hc3 { background: linear-gradient(145deg, #203462, #1b2c58); } :root[data-theme="dark"] .hc4 { background: linear-gradient(145deg, #243a6a, #1e3160); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .hc1, :root:not([data-theme="light"]) .hc2, :root:not([data-theme="light"]) .hc3, :root:not([data-theme="light"]) .hc4 { color: #eaf1ff; }
+ :root:not([data-theme="light"]) .hc1 { background: linear-gradient(145deg, #1b2a52, #17234a); } :root:not([data-theme="light"]) .hc2 { background: linear-gradient(145deg, #1d2f5c, #192850); }
+ :root:not([data-theme="light"]) .hc3 { background: linear-gradient(145deg, #203462, #1b2c58); } :root:not([data-theme="light"]) .hc4 { background: linear-gradient(145deg, #243a6a, #1e3160); } }
 .ibtns { display: flex; gap: 10px; margin-left: auto; }
 .ibtn { width: 42px; height: 42px; border-radius: 50%; border: 1px solid var(--line, rgba(128,128,128,.3)); background: transparent; color: var(--accent); display: grid; place-items: center; cursor: pointer; padding: 0; }
 .ibtn svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
@@ -315,7 +364,7 @@ html.inapp .top { padding-top: 96px; }
 .bell[hidden] { display: none; }
 .bell svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .bell i { position: absolute; top: -3px; right: -3px; min-width: 18px; height: 18px; border-radius: 9px; background: #e5352b; color: #fff; font-style: normal; font-size: 11px; font-weight: 700; display: flex; align-items: center; justify-content: center; padding: 0 4px; }
-.top.hasbell .toplogo { right: calc(var(--gut) + 56px); }
+.top.hasbell .toplogo { max-width: 40%; }
 .nfrow { gap: 12px; } .nfdot { width: 10px; height: 10px; border-radius: 50%; flex: none; } .nfnew { color: #e5352b; font-size: 22px; line-height: 1; }
 .tkaddwrap { display: flex; justify-content: center; margin: 34px 0 12px; }
 .tkaddbig { display: flex; align-items: center; gap: 10px; height: 56px; padding: 0 28px 0 22px; border: 0; border-radius: 28px; background: var(--accent); color: #fff; font-size: 17px; font-weight: 600; box-shadow: 0 8px 20px rgba(0, 0, 0, .2); cursor: pointer; }
@@ -421,7 +470,7 @@ h1 { font-size: 34px; letter-spacing: -.026em; }
 </style>
 
 <div class="wrap">
-  <div class="top"><div class="kicker" id="kicker"></div><button class="back" id="back" hidden></button><h1 id="title"></h1><img id="toplogo" class="toplogo" alt="" hidden><button type="button" class="bell" id="bell" data-act="bell-open" aria-label="Bildirishnomalar" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 5 2 6.500 2 6.500H4S6 14 6 9z"/><path d="M10 19a2 2 0 0 0 4 0"/></svg><i id="bellbadge" hidden></i></button></div>
+  <div class="top"><div class="search hsearch" id="hsearch" hidden><input id="hq" type="search" autocomplete="off" autocapitalize="none"><button type="button" class="hsx" data-act="hs-close" aria-label="Yopish">✕</button></div><button type="button" class="bell sbtn" id="hsbtn" data-act="hs-open" aria-label="Qidirish" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button><div class="kicker" id="kicker"></div><button class="back" id="back" hidden></button><h1 id="title"></h1><img id="toplogo" class="toplogo" alt="" hidden><button type="button" class="bell" id="bell" data-act="bell-open" aria-label="Bildirishnomalar" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 5 2 6.500 2 6.500H4S6 14 6 9z"/><path d="M10 19a2 2 0 0 0 4 0"/></svg><i id="bellbadge" hidden></i></button></div>
   <div id="view"><p class="note">…</p></div>
 </div>
 <nav class="nav" id="nav"></nav>
@@ -437,6 +486,11 @@ h1 { font-size: 34px; letter-spacing: -.026em; }
     uz: {
       months: ["Yanvar", "Fevral", "Mart", "Aprel", "May", "Iyun", "Iyul", "Avgust", "Sentabr", "Oktabr", "Noyabr", "Dekabr"],
       title: "Protez hisobi", tab_home: "Bosh", tab_add: "Yangi hisob", tab_report: "Hisob", tab_settings: "Sozlamalar", tab_stats: "Statistika", ttl_stats: "Statistika",
+      save_err: "Saqlanmadi! Telefon xotirasi to'lgan. Zaxira nusxa oling", save_err_b: "Zaxira", bk_never: "Zaxira nusxa hali olinmagan", bk_old: "Zaxira nusxa {n} kundan beri olinmagan", bk_do: "Zaxira", bk_later: "Keyin", bk_last: "Oxirgi zaxira nusxa: {d}",
+      per_m: "Oy", per_q: "Chorak", per_y: "Yil", q_lbl: "{q}-chorak {y}", st_all: "Umumiy", st_docs: "Doktorlar", st_types: "Ish turlari", st_chart: "Tushum dinamikasi", st_n: "{n} ta ish", exp_all: "Hammasini ko'rish ({n})", exp_less: "Yashirish",
+      srch_ph: "Qidirish", srch_orders: "Ishlar", srch_docs: "Doktorlar", srch_pages: "Sahifalar va sozlamalar", srch_pay: "To'lovlar va xarajatlar", srch_none: "Hech narsa topilmadi", srch_more: "va yana {n} ta", exit_hint: "Chiqish uchun yana bosing", pdf_pick: "Hisob PDF", pdf_m: "Shu oy", pdf_all: "Hamma vaqt", pdf_note: "PDFda ishlar, to'lovlar va oxirida Jami / To'langan / Qarz bo'ladi.",
+      p_all: "Hamma vaqt", p_pays: "To'lovlar", p_tot_l: "Jami", p_paid_l: "To'langan", p_debt_l: "Qarz", p_adv: "Ortiqcha to'lov", p_overall: "Umumiy qarz (hamma vaqt)",
+      hc_orders: "Buyurtmalar",
       fx_l: "Valyuta kursi", fx_on: "Online konvertatsiya", fx_disp: "Asosiy valyuta", fx_src: "Manba", fx_cbu: "Markaziy bank", fx_rate: "Kurs", fx_upd: "Yangilangan sana", fx_refresh: "Kursni yangilash", fx_off: "O'chiq", fx_ok: "Kurs yangilandi", fx_fail: "Kurs olinmadi, internetni tekshiring", fx_line: "1 USD = {r} UZS \u00b7 {s} \u00b7 {d}", fx_note: "Yoqilganda dollardagi summalar umumiy balans, doktorlar hisobi va statistikada tanlangan valyutaga hozirgi kurs bo'yicha o'giriladi. Har bir ish va to'lov o'z valyutasida saqlanadi.",
       ttl_home: "Bosh sahifa", ttl_report: "Hisob", ttl_add: "Yangi hisob", ttl_settings: "Sozlamalar",
       balance: "Umumiy balans", st_progress: "Jarayonda", st_done: "Bitgan", st_rejected: "Rad etilgan", status_l: "Ish holati", stats_title: "Oy statistikasi", stat_rev: "Daromad", stat_qty: "Dona", stats_empty: "Bu oyda ishlar yo'q", pcs: "dona", pcs_day: "kun", settled: "To'langan", month_balance: "{m} balansi", reserve: "Jamg'arma ({p}%)", reserve_m: "shu oy", reserve_all: "jami", reserve_pct: "Jamg'arma foizi (%)", ai_title: "AI yordamchi", ai_ph: "Savol yozing…", ai_btn: "So'rash", ai_busy: "O'ylayapman…", ai_q1: "Kim ko'p qarz?", ai_q2: "Oy xulosasi", ai_q3: "Qarz eslatmasi", ai_fail: "Javob olinmadi. Qayta urinib ko'ring.", total_debt_all: "Umumiy qarz", paid: "To'langan", debt: "Qarz", st_works: "Ishlar", st_clients: "Mijozlar", st_debtors: "Qarzdorlar", debts: "Qarzlar",
@@ -476,6 +530,11 @@ h1 { font-size: 34px; letter-spacing: -.026em; }
     ru: {
       months: ["Январь", "Февраль", "Март", "Апрель", "Май", "Июнь", "Июль", "Август", "Сентябрь", "Октябрь", "Ноябрь", "Декабрь"],
       title: "Учёт протезов", tab_home: "Главная", tab_add: "Новый счёт", tab_report: "Счёт", tab_settings: "Настройки", tab_stats: "Статистика", ttl_stats: "Статистика",
+      save_err: "Не сохранено! Память телефона заполнена. Сделайте резервную копию", save_err_b: "Копия", bk_never: "Резервная копия ещё не создавалась", bk_old: "Резервной копии нет уже {n} дн.", bk_do: "Копия", bk_later: "Позже", bk_last: "Последняя копия: {d}",
+      per_m: "Месяц", per_q: "Квартал", per_y: "Год", q_lbl: "{q}-й квартал {y}", st_all: "Общее", st_docs: "Врачи", st_types: "Виды работ", st_chart: "Динамика выручки", st_n: "{n} работ", exp_all: "Показать все ({n})", exp_less: "Скрыть",
+      srch_ph: "Поиск", srch_orders: "Работы", srch_docs: "Врачи", srch_pages: "Страницы и настройки", srch_pay: "Оплаты и расходы", srch_none: "Ничего не найдено", srch_more: "и ещё {n}", exit_hint: "Нажмите ещё раз для выхода", pdf_pick: "Счёт PDF", pdf_m: "Этот месяц", pdf_all: "За всё время", pdf_note: "В PDF: работы, оплаты и в конце Итого / Оплачено / Долг.",
+      p_all: "За всё время", p_pays: "Оплаты", p_tot_l: "Итого", p_paid_l: "Оплачено", p_debt_l: "Долг", p_adv: "Переплата", p_overall: "Общий долг (за всё время)",
+      hc_orders: "Заказы",
       fx_l: "Курс валют", fx_on: "Онлайн-конвертация", fx_disp: "Основная валюта", fx_src: "Источник", fx_cbu: "Центральный банк", fx_rate: "Курс", fx_upd: "Дата обновления", fx_refresh: "Обновить курс", fx_off: "Выкл.", fx_ok: "Курс обновлён", fx_fail: "Не удалось получить курс", fx_line: "1 USD = {r} UZS \u00b7 {s} \u00b7 {d}", fx_note: "Если включено, суммы в долларах в общем балансе, по врачам и в статистике пересчитываются в выбранную валюту по текущему курсу. Каждая работа и оплата хранится в своей валюте.",
       ttl_home: "Главная", ttl_report: "Счета", ttl_add: "Новый счёт", ttl_settings: "Настройки",
       balance: "Общий баланс", st_progress: "В работе", st_done: "Готово", st_rejected: "Отклонено", status_l: "Статус работы", stats_title: "Статистика месяца", stat_rev: "Доход", stat_qty: "Шт.", stats_empty: "В этом месяце работ нет", pcs: "шт.", pcs_day: "дн.", settled: "Оплачено", month_balance: "Баланс: {m}", reserve: "Накопления ({p}%)", reserve_m: "за месяц", reserve_all: "всего", reserve_pct: "Процент накоплений (%)", ai_title: "AI-помощник", ai_ph: "Введите вопрос…", ai_btn: "Спросить", ai_busy: "Думаю…", ai_q1: "Кто больше должен?", ai_q2: "Итоги месяца", ai_q3: "Напоминание о долге", ai_fail: "Нет ответа. Попробуйте ещё раз.", total_debt_all: "Общий долг", paid: "Оплачено", debt: "Долг", st_works: "Работы", st_clients: "Клиенты", st_debtors: "Должники", debts: "Долги",
@@ -512,7 +571,7 @@ h1 { font-size: 34px; letter-spacing: -.026em; }
       t_restored: "Восстановлено работ: {n}", t_bad_file: "Файл резервной копии повреждён", t_fail: "Не сохранено",
       p_doc_title: "Счёт", p_doctor: "Врач / клиника", p_period: "Период", p_date: "Дата счёта", p_qty_total: "Всего работ: {n} шт.", p_total: "Итого к оплате за месяц", p_sum: "Итого:", p_phone: "Тел", p_file: "Schet", p_who: "vrach"
     },
-    en: {"months": ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"], "title": "Denture billing", "tab_home": "Home", "fx_l": "Exchange rate", "fx_on": "Online conversion", "fx_disp": "Main currency", "fx_src": "Source", "fx_cbu": "Central Bank", "fx_rate": "Rate", "fx_upd": "Updated", "fx_refresh": "Refresh rate", "fx_off": "Off", "fx_ok": "Rate updated", "fx_fail": "Could not get the rate", "fx_line": "1 USD = {r} UZS \u00b7 {s} \u00b7 {d}", "fx_note": "When on, dollar amounts in the total balance, per-doctor accounts and statistics are converted to the chosen currency at the current rate. Each order and payment keeps its own currency.", "tab_stats": "Stats", "ttl_stats": "Statistics", "tab_add": "New bill", "tab_report": "Bills", "tab_settings": "Settings", "ttl_home": "Home", "ttl_report": "Bills", "ttl_add": "New bill", "ttl_settings": "Settings", "balance": "Total balance", "st_progress": "In progress", "st_done": "Done", "st_rejected": "Rejected", "status_l": "Work status", "stats_title": "Month statistics", "stat_rev": "Revenue", "stat_qty": "Qty", "stats_empty": "No work this month", "pcs": "pcs", "pcs_day": "days", "settled": "Paid", "month_balance": "{m} balance", "total_debt_all": "Total debt", "paid": "Paid", "debt": "Debt", "st_works": "Orders", "st_clients": "Clients", "st_debtors": "Debtors", "debts": "Debts", "empty_all": "Nothing added yet", "seg_clients": "Clients", "seg_orders": "Orders", "search_ph": "Search client, patient or work", "no_works_month": "No work this month", "no_orders": "No orders this month", "month_acc": "Month account", "month_paid": "Paid this month", "total_debt": "Total debt", "advance": "Advance (overpayment)", "works_title": "Works ({n})", "payments": "Payments", "add_pay": "Add payment", "pay_edit": "Edit payment", "pay_amount": "Amount", "t_pay_added": "Payment added", "t_pay_saved": "Payment saved", "t_pay_deleted": "Payment deleted", "exp_title": "Expenses", "exp_add": "Add expense", "exp_edit": "Edit expense", "exp_k_material": "Materials", "exp_k_delivery": "Delivery", "exp_k_rent": "Rent & utilities", "exp_k_other": "Other", "exp_kind": "Type", "exp_none": "No expenses this month", "fin_rev": "Revenue", "fin_exp": "Expenses", "fin_net": "Net profit", "fin_title": "Finance", "t_exp_saved": "Expense saved", "t_exp_deleted": "Expense deleted", "t_exp_amount": "Enter amount", "today_l": "Today", "tk_add": "Add task", "tk_other": "+ Other", "tk_name_ph": "New task name", "tk_save": "Add", "tk_noorder": "No order", "tk_order": "Order", "tk_del_q": "Delete this task?", "bell_l": "Notifications", "nf_late": "{n} days late", "nf_today": "Due today", "nf_tom": "Due tomorrow", "nf_in": "Due in {n} days", "nf_debt": "Debt {sum} · {d} days", "nf_month": "{m} summary", "nf_month_sub": "Revenue {r} · Expenses {e} · Net {n} · {c} jobs", "nf_hol_sub": "{n} days left. Plan your work ahead", "nf_hol_today": "Holiday today", "nf_none": "No notifications", "hol_0": "New Year", "hol_1": "March 8", "hol_2": "Navruz", "hol_3": "Memorial Day", "hol_4": "Independence Day", "hol_5": "Teachers Day", "hol_6": "Constitution Day", "tk_yes": "Yes", "tk_no": "No", "tk_empty": "No tasks yet", "tk_list": "Tasks", "tk_left": "{n} left", "tkc_0": "Teeth setup", "tkc_1": "Curing", "tkc_2": "Tray and bite rim", "tkc_3": "Try-in", "tkc_4": "Finishing", "tkc_5": "Polishing", "t_pay_amount": "Enter the amount", "t_backup_ok": "Backup is ready", "sec_lab": "Laboratory details", "urgent": "Urgent", "n_prog": "{n} in progress", "n_doc": "{n} doctors", "due_h": "Due today", "due_t": "Today", "due_late": "{n} d late", "logo_l": "Logo", "logo_pick": "Choose logo", "logo_change": "Change logo", "logo_del": "Remove logo", "logo_saved": "Logo saved", "more": "More", "stats_open": "Statistics", "sg_lab": "Laboratory", "sg_look": "Appearance", "hero_l": "Balance background", "hero_blue": "Blue", "hero_teal": "Green", "hero_graph": "Graphite", "hero_purple": "Purple", "hero_sunset": "Sunset", "sg_sec": "Security", "sg_data": "Data", "ord_no": "Order", "sh_pick": "Choose shade", "sh_none": "Not selected", "sh_clear": "Clear", "sh_done": "Done", "due": "Due date", "shade": "Tooth shade", "shade_ph": "or type your own", "view_list": "List", "view_board": "Board", "dc_phone": "Phone", "dc_tg": "Telegram", "dc_ig": "Instagram", "dc_addr": "Address / clinic", "dc_note": "Note", "dc_edit": "Card", "dc_tab_info": "Info", "dc_tab_orders": "Orders", "dc_total": "Total", "dc_paid": "Paid", "dc_debt": "Debt", "dc_empty_info": "No details yet", "dc_pdf": "PDF statement", "dc_call": "Call", "dc_photo": "Choose photo", "dc_photo_del": "Remove photo", "dc_title": "Doctor card", "dc_saved": "Card saved", "p_shade": "Shade", "p_urgent": "URGENT", "ph_draft": "Photo protocol", "ph_open": "Photo protocol", "ph_title": "Photo protocol", "ph_cam": "Camera", "ph_gal": "Gallery", "ph_add": "+ Add photo", "ph_share": "Share", "ph_share_all": "Share all", "ph_del": "Delete", "ph_sure": "Delete for sure?", "ph_empty": "No photos yet", "ph_note": "Note (optional)", "ph_close": "Close", "ph_back": "Back", "ph_saved": "Photo saved", "ph_fail": "Photo not saved", "ph_shared": "Photos downloaded", "ph_s_qolip": "Impression", "ph_s_prikus": "Bite", "ph_s_primerka": "Try-in", "ph_s_tayyor": "Finished work", "ph_s_muammo": "Problem", "flt_debt": "Debtors only ✕", "sec_price": "Price list", "pr_title": "Price list", "pr_add": "+ Add", "pr_name": "Name", "pr_price": "Price", "pr_pdf": "Create and send PDF", "pr_save": "Save", "pr_saved": "Prices saved", "pr_note": "Checked rows with a price go into the PDF. A range is allowed: 15-20.", "pr_empty": "Select priced rows for the PDF", "pr_new": "New service", "pr_file": "Prices", "pr_incl": "Include in PDF", "pr_reset": "Restore default list", "pr_bring": "Patient visit + impression", "sec_notes": "Reminders", "bio_l": "Unlock with Face ID", "bio_on": "Face ID enabled", "bio_off": "Face ID disabled", "bio_fail": "Face ID failed. Enter PIN", "bio_na": "Face ID is not available here. Install the app to your home screen and open it from there", "bio_note": "Face ID works only in the installed app (https). PIN always stays as a backup.", "over_title": "Overdue debts", "over_days": "{n} d", "nt_on": "Debt reminder", "nt_days": "After how many days", "nt_perm": "Allow notifications", "nt_perm_ok": "Allowed", "nt_perm_no": "Not allowed", "nt_note": "When a debt is older than this, a red list shows on Home, a number appears on the app icon, and once a day a notification is shown if allowed. A closed app cannot send messages by itself: that needs a server.", "nt_title": "Debt overdue", "nt_body": "{n} clients have debts older than {d} days", "glass_l": "Transparency (Liquid Glass)", "glass_clear": "Clear", "glass_tint": "Tinted", "glass_note": "Glass effect of the bottom bar, + button, header and sheets. The slider works like iOS: from clear to solid colour.", "sec_pin": "PIN code", "pin_on": "On", "pin_off": "Off", "pin_enter": "Enter PIN", "pin_new": "New PIN (4 digits)", "pin_again": "Repeat PIN", "pin_old": "Enter current PIN", "pin_wrong": "Wrong PIN", "pin_mismatch": "Codes do not match", "pin_saved": "PIN enabled", "pin_removed": "PIN removed", "pin_set": "Turn on PIN", "pin_change": "Change PIN", "pin_remove": "Remove PIN", "pin_info": "The PIN is asked when the app opens and after more than a minute in the background. It is stored only on this device and cannot be recovered, so make a backup first.", "pin_cancel": "Cancel", "sec_data": "Data", "row_backup": "Backup", "row_restore": "Restore data", "about": "About", "version": "Version", "sec_lang": "Language", "sec_mode": "Appearance mode", "sec_pdf": "PDF", "pdf_note": "The PDF shows the lab name, phone and address. You create the PDF in Bills by opening a client.", "settings": "Settings", "cur_label": "Currency", "jaw_split": "Different types", "price_up": "Upper jaw price", "price_low": "Lower jaw price", "note": "Note (optional)", "p_note": "Note", "banner": "Fill in Settings first so the lab name and phone appear at the top of the PDF.", "fill": "Set up", "lab_name": "Laboratory name", "phone": "Phone", "address": "Address (optional)", "save": "Save", "backup": "Backup", "backup_dl": "Download", "backup_restore": "Restore", "backup_note": "Data is stored on this phone. Make a backup from time to time.", "works_money": "{n} works · {sum}", "doctor": "Doctor or clinic", "patient": "Patient name", "new_work": "New work", "edit_work": "Edit work", "step1": "Doctor and patient", "step2": "Work", "step3": "Quantity and price", "jaw": "Which jaw", "jaw_up": "Upper jaw", "jaw_low": "Lower jaw", "jaw_both": "Both jaws", "teeth_toggle": "Mark teeth (optional)", "teeth_hide": "Hide teeth", "clear": "Clear", "q1": "Upper right", "q2": "Upper left", "q3": "Lower left", "q4": "Lower right", "type": "Work type", "pick_type": "Choose work type", "theme": "Appearance", "th_auto": "Auto", "th_light": "Light", "th_dark": "Dark", "next": "Next", "back": "Back", "t_names": "Enter doctor and patient", "other": "Other…", "type_ph": "Type the work", "ty_qisman": "Partial removable denture", "ty_toliq": "Complete removable denture", "ty_bioplast": "Bioplast", "ty_termoplast": "Thermoplastic", "ty_kapalak": "Butterfly micro-denture", "ty_bugel": "Cast partial (bar) denture", "ty_attachment": "Denture with attachments", "ty_tamir": "Repair", "ty_qoshiq": "Custom tray", "ty_emax": "E-max", "ty_zirkon": "Zirconia", "ty_pmma": "PMMA", "ty_mk": "Porcelain-fused-to-metal (PFM)", "ty_implant": "Crown on implant", "ty_vkladka": "Inlay / onlay", "ty_venir": "Veneer", "ty_kultevaya": "Post and core", "cat_rem": "Removable dentures", "cat_fix": "Fixed dentures", "date": "Date", "qty": "Qty", "price": "Price per unit", "sum": "Total", "add": "Add", "cancel": "Cancel", "del": "Delete", "del_sure": "Delete for sure?", "recent": "Recent bills", "recent_hint": "Tap to edit", "month_total": "Month total", "add_first": "Add the first work", "empty_t": "No work for {month}", "empty_p": "Enter the first work on the Add tab. Works are grouped by doctor or clinic, and at the end of the month the full bill is ready as a PDF.", "th_date": "Date", "th_patient": "Patient", "th_formula": "Formula", "th_type": "Work type", "th_qty": "Qty", "th_price": "Price", "th_sum": "Total", "rows_note": "{n} works · tap a row to edit", "total_cap": "{doc} · {month} · {q} pcs in total", "pdf_btn": "Create PDF bill", "pdf_busy": "Preparing…", "pdf_lang": "PDF language", "pdf_na": "Saving PDF is not available in this view.", "pdf_open": "If the PDF did not download:", "pdf_open_a": "open PDF in browser", "t_added": "Added", "t_saved": "Saved", "t_deleted": "Deleted", "t_type": "Choose work type", "t_set_saved": "Settings saved", "t_pdf_ok": "PDF is ready. Send it to the doctor via Telegram or another app.", "t_pdf_fail": "PDF was not saved", "t_need_set": "Enter the lab name and phone number first.", "t_restored": "Restored: {n} works", "t_bad_file": "The backup file is invalid", "t_fail": "Not saved", "p_doc_title": "Invoice", "p_doctor": "Doctor / clinic", "p_period": "Period", "p_date": "Invoice date", "p_qty_total": "Total works: {n} pcs", "p_total": "Total due for the month", "p_sum": "Total:", "p_phone": "Tel", "p_file": "Invoice", "p_who": "doctor"},
+    en: {"months": ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"], "title": "Denture billing", "tab_home": "Home", "save_err": "Not saved! Phone storage is full. Make a backup", "save_err_b": "Backup", "bk_never": "No backup yet", "bk_old": "No backup for {n} days", "bk_do": "Backup", "bk_later": "Later", "bk_last": "Last backup: {d}", "per_m": "Month", "per_q": "Quarter", "per_y": "Year", "q_lbl": "Q{q} {y}", "st_all": "Overview", "st_docs": "Doctors", "st_types": "Work types", "st_chart": "Revenue trend", "st_n": "{n} orders", "exp_all": "Show all ({n})", "exp_less": "Hide", "srch_ph": "Search", "srch_orders": "Orders", "srch_docs": "Doctors", "srch_pages": "Pages and settings", "srch_pay": "Payments and expenses", "srch_none": "Nothing found", "srch_more": "and {n} more", "exit_hint": "Press again to exit", "pdf_pick": "Statement PDF", "pdf_m": "This month", "pdf_all": "All time", "pdf_note": "The PDF lists works, payments and ends with Total / Paid / Balance due.", "p_all": "All time", "p_pays": "Payments", "p_tot_l": "Total", "p_paid_l": "Paid", "p_debt_l": "Balance due", "p_adv": "Overpaid", "p_overall": "Total balance due (all time)", "hc_orders": "Orders", "fx_l": "Exchange rate", "fx_on": "Online conversion", "fx_disp": "Main currency", "fx_src": "Source", "fx_cbu": "Central Bank", "fx_rate": "Rate", "fx_upd": "Updated", "fx_refresh": "Refresh rate", "fx_off": "Off", "fx_ok": "Rate updated", "fx_fail": "Could not get the rate", "fx_line": "1 USD = {r} UZS \u00b7 {s} \u00b7 {d}", "fx_note": "When on, dollar amounts in the total balance, per-doctor accounts and statistics are converted to the chosen currency at the current rate. Each order and payment keeps its own currency.", "tab_stats": "Stats", "ttl_stats": "Statistics", "tab_add": "New bill", "tab_report": "Bills", "tab_settings": "Settings", "ttl_home": "Home", "ttl_report": "Bills", "ttl_add": "New bill", "ttl_settings": "Settings", "balance": "Total balance", "st_progress": "In progress", "st_done": "Done", "st_rejected": "Rejected", "status_l": "Work status", "stats_title": "Month statistics", "stat_rev": "Revenue", "stat_qty": "Qty", "stats_empty": "No work this month", "pcs": "pcs", "pcs_day": "days", "settled": "Paid", "month_balance": "{m} balance", "total_debt_all": "Total debt", "paid": "Paid", "debt": "Debt", "st_works": "Orders", "st_clients": "Clients", "st_debtors": "Debtors", "debts": "Debts", "empty_all": "Nothing added yet", "seg_clients": "Clients", "seg_orders": "Orders", "search_ph": "Search client, patient or work", "no_works_month": "No work this month", "no_orders": "No orders this month", "month_acc": "Month account", "month_paid": "Paid this month", "total_debt": "Total debt", "advance": "Advance (overpayment)", "works_title": "Works ({n})", "payments": "Payments", "add_pay": "Add payment", "pay_edit": "Edit payment", "pay_amount": "Amount", "t_pay_added": "Payment added", "t_pay_saved": "Payment saved", "t_pay_deleted": "Payment deleted", "exp_title": "Expenses", "exp_add": "Add expense", "exp_edit": "Edit expense", "exp_k_material": "Materials", "exp_k_delivery": "Delivery", "exp_k_rent": "Rent & utilities", "exp_k_other": "Other", "exp_kind": "Type", "exp_none": "No expenses this month", "fin_rev": "Revenue", "fin_exp": "Expenses", "fin_net": "Net profit", "fin_title": "Finance", "t_exp_saved": "Expense saved", "t_exp_deleted": "Expense deleted", "t_exp_amount": "Enter amount", "today_l": "Today", "tk_add": "Add task", "tk_other": "+ Other", "tk_name_ph": "New task name", "tk_save": "Add", "tk_noorder": "No order", "tk_order": "Order", "tk_del_q": "Delete this task?", "bell_l": "Notifications", "nf_late": "{n} days late", "nf_today": "Due today", "nf_tom": "Due tomorrow", "nf_in": "Due in {n} days", "nf_debt": "Debt {sum} · {d} days", "nf_month": "{m} summary", "nf_month_sub": "Revenue {r} · Expenses {e} · Net {n} · {c} jobs", "nf_hol_sub": "{n} days left. Plan your work ahead", "nf_hol_today": "Holiday today", "nf_none": "No notifications", "hol_0": "New Year", "hol_1": "March 8", "hol_2": "Navruz", "hol_3": "Memorial Day", "hol_4": "Independence Day", "hol_5": "Teachers Day", "hol_6": "Constitution Day", "tk_yes": "Yes", "tk_no": "No", "tk_empty": "No tasks yet", "tk_list": "Tasks", "tk_left": "{n} left", "tkc_0": "Teeth setup", "tkc_1": "Curing", "tkc_2": "Tray and bite rim", "tkc_3": "Try-in", "tkc_4": "Finishing", "tkc_5": "Polishing", "t_pay_amount": "Enter the amount", "t_backup_ok": "Backup is ready", "sec_lab": "Laboratory details", "urgent": "Urgent", "n_prog": "{n} in progress", "n_doc": "{n} doctors", "due_h": "Due today", "due_t": "Today", "due_late": "{n} d late", "logo_l": "Logo", "logo_pick": "Choose logo", "logo_change": "Change logo", "logo_del": "Remove logo", "logo_saved": "Logo saved", "more": "More", "stats_open": "Statistics", "sg_lab": "Laboratory", "sg_look": "Appearance", "hero_l": "Balance background", "hero_blue": "Blue", "hero_teal": "Green", "hero_graph": "Graphite", "hero_purple": "Purple", "hero_sunset": "Sunset", "sg_sec": "Security", "sg_data": "Data", "ord_no": "Order", "sh_pick": "Choose shade", "sh_none": "Not selected", "sh_clear": "Clear", "sh_done": "Done", "due": "Due date", "shade": "Tooth shade", "shade_ph": "or type your own", "view_list": "List", "view_board": "Board", "dc_phone": "Phone", "dc_tg": "Telegram", "dc_ig": "Instagram", "dc_addr": "Address / clinic", "dc_note": "Note", "dc_edit": "Card", "dc_tab_info": "Info", "dc_tab_orders": "Orders", "dc_total": "Total", "dc_paid": "Paid", "dc_debt": "Debt", "dc_empty_info": "No details yet", "dc_pdf": "PDF statement", "dc_call": "Call", "dc_photo": "Choose photo", "dc_photo_del": "Remove photo", "dc_title": "Doctor card", "dc_saved": "Card saved", "p_shade": "Shade", "p_urgent": "URGENT", "ph_draft": "Photo protocol", "ph_open": "Photo protocol", "ph_title": "Photo protocol", "ph_cam": "Camera", "ph_gal": "Gallery", "ph_add": "+ Add photo", "ph_share": "Share", "ph_share_all": "Share all", "ph_del": "Delete", "ph_sure": "Delete for sure?", "ph_empty": "No photos yet", "ph_note": "Note (optional)", "ph_close": "Close", "ph_back": "Back", "ph_saved": "Photo saved", "ph_fail": "Photo not saved", "ph_shared": "Photos downloaded", "ph_s_qolip": "Impression", "ph_s_prikus": "Bite", "ph_s_primerka": "Try-in", "ph_s_tayyor": "Finished work", "ph_s_muammo": "Problem", "flt_debt": "Debtors only ✕", "sec_price": "Price list", "pr_title": "Price list", "pr_add": "+ Add", "pr_name": "Name", "pr_price": "Price", "pr_pdf": "Create and send PDF", "pr_save": "Save", "pr_saved": "Prices saved", "pr_note": "Checked rows with a price go into the PDF. A range is allowed: 15-20.", "pr_empty": "Select priced rows for the PDF", "pr_new": "New service", "pr_file": "Prices", "pr_incl": "Include in PDF", "pr_reset": "Restore default list", "pr_bring": "Patient visit + impression", "sec_notes": "Reminders", "bio_l": "Unlock with Face ID", "bio_on": "Face ID enabled", "bio_off": "Face ID disabled", "bio_fail": "Face ID failed. Enter PIN", "bio_na": "Face ID is not available here. Install the app to your home screen and open it from there", "bio_note": "Face ID works only in the installed app (https). PIN always stays as a backup.", "over_title": "Overdue debts", "over_days": "{n} d", "nt_on": "Debt reminder", "nt_days": "After how many days", "nt_perm": "Allow notifications", "nt_perm_ok": "Allowed", "nt_perm_no": "Not allowed", "nt_note": "When a debt is older than this, a red list shows on Home, a number appears on the app icon, and once a day a notification is shown if allowed. A closed app cannot send messages by itself: that needs a server.", "nt_title": "Debt overdue", "nt_body": "{n} clients have debts older than {d} days", "glass_l": "Transparency (Liquid Glass)", "glass_clear": "Clear", "glass_tint": "Tinted", "glass_note": "Glass effect of the bottom bar, + button, header and sheets. The slider works like iOS: from clear to solid colour.", "sec_pin": "PIN code", "pin_on": "On", "pin_off": "Off", "pin_enter": "Enter PIN", "pin_new": "New PIN (4 digits)", "pin_again": "Repeat PIN", "pin_old": "Enter current PIN", "pin_wrong": "Wrong PIN", "pin_mismatch": "Codes do not match", "pin_saved": "PIN enabled", "pin_removed": "PIN removed", "pin_set": "Turn on PIN", "pin_change": "Change PIN", "pin_remove": "Remove PIN", "pin_info": "The PIN is asked when the app opens and after more than a minute in the background. It is stored only on this device and cannot be recovered, so make a backup first.", "pin_cancel": "Cancel", "sec_data": "Data", "row_backup": "Backup", "row_restore": "Restore data", "about": "About", "version": "Version", "sec_lang": "Language", "sec_mode": "Appearance mode", "sec_pdf": "PDF", "pdf_note": "The PDF shows the lab name, phone and address. You create the PDF in Bills by opening a client.", "settings": "Settings", "cur_label": "Currency", "jaw_split": "Different types", "price_up": "Upper jaw price", "price_low": "Lower jaw price", "note": "Note (optional)", "p_note": "Note", "banner": "Fill in Settings first so the lab name and phone appear at the top of the PDF.", "fill": "Set up", "lab_name": "Laboratory name", "phone": "Phone", "address": "Address (optional)", "save": "Save", "backup": "Backup", "backup_dl": "Download", "backup_restore": "Restore", "backup_note": "Data is stored on this phone. Make a backup from time to time.", "works_money": "{n} works · {sum}", "doctor": "Doctor or clinic", "patient": "Patient name", "new_work": "New work", "edit_work": "Edit work", "step1": "Doctor and patient", "step2": "Work", "step3": "Quantity and price", "jaw": "Which jaw", "jaw_up": "Upper jaw", "jaw_low": "Lower jaw", "jaw_both": "Both jaws", "teeth_toggle": "Mark teeth (optional)", "teeth_hide": "Hide teeth", "clear": "Clear", "q1": "Upper right", "q2": "Upper left", "q3": "Lower left", "q4": "Lower right", "type": "Work type", "pick_type": "Choose work type", "theme": "Appearance", "th_auto": "Auto", "th_light": "Light", "th_dark": "Dark", "next": "Next", "back": "Back", "t_names": "Enter doctor and patient", "other": "Other…", "type_ph": "Type the work", "ty_qisman": "Partial removable denture", "ty_toliq": "Complete removable denture", "ty_bioplast": "Bioplast", "ty_termoplast": "Thermoplastic", "ty_kapalak": "Butterfly micro-denture", "ty_bugel": "Cast partial (bar) denture", "ty_attachment": "Denture with attachments", "ty_tamir": "Repair", "ty_qoshiq": "Custom tray", "ty_emax": "E-max", "ty_zirkon": "Zirconia", "ty_pmma": "PMMA", "ty_mk": "Porcelain-fused-to-metal (PFM)", "ty_implant": "Crown on implant", "ty_vkladka": "Inlay / onlay", "ty_venir": "Veneer", "ty_kultevaya": "Post and core", "cat_rem": "Removable dentures", "cat_fix": "Fixed dentures", "date": "Date", "qty": "Qty", "price": "Price per unit", "sum": "Total", "add": "Add", "cancel": "Cancel", "del": "Delete", "del_sure": "Delete for sure?", "recent": "Recent bills", "recent_hint": "Tap to edit", "month_total": "Month total", "add_first": "Add the first work", "empty_t": "No work for {month}", "empty_p": "Enter the first work on the Add tab. Works are grouped by doctor or clinic, and at the end of the month the full bill is ready as a PDF.", "th_date": "Date", "th_patient": "Patient", "th_formula": "Formula", "th_type": "Work type", "th_qty": "Qty", "th_price": "Price", "th_sum": "Total", "rows_note": "{n} works · tap a row to edit", "total_cap": "{doc} · {month} · {q} pcs in total", "pdf_btn": "Create PDF bill", "pdf_busy": "Preparing…", "pdf_lang": "PDF language", "pdf_na": "Saving PDF is not available in this view.", "pdf_open": "If the PDF did not download:", "pdf_open_a": "open PDF in browser", "t_added": "Added", "t_saved": "Saved", "t_deleted": "Deleted", "t_type": "Choose work type", "t_set_saved": "Settings saved", "t_pdf_ok": "PDF is ready. Send it to the doctor via Telegram or another app.", "t_pdf_fail": "PDF was not saved", "t_need_set": "Enter the lab name and phone number first.", "t_restored": "Restored: {n} works", "t_bad_file": "The backup file is invalid", "t_fail": "Not saved", "p_doc_title": "Invoice", "p_doctor": "Doctor / clinic", "p_period": "Period", "p_date": "Invoice date", "p_qty_total": "Total works: {n} pcs", "p_total": "Total due for the month", "p_sum": "Total:", "p_phone": "Tel", "p_file": "Invoice", "p_who": "doctor"},
     kk: {"months": ["Қаңтар", "Ақпан", "Наурыз", "Сәуір", "Мамыр", "Маусым", "Шілде", "Тамыз", "Қыркүйек", "Қазан", "Қараша", "Желтоқсан"], "title": "Протездер есебі", "tab_home": "Басты бет", "tab_add": "Жаңа есеп", "tab_report": "Есептер", "tab_settings": "Баптаулар", "ttl_home": "Басты бет", "ttl_report": "Есептер", "ttl_add": "Жаңа есеп", "ttl_settings": "Баптаулар", "balance": "Жалпы баланс", "st_progress": "Жұмыста", "st_done": "Дайын", "st_rejected": "Қабылданбады", "status_l": "Жұмыс күйі", "stats_title": "Ай статистикасы", "stat_rev": "Табыс", "stat_qty": "Дана", "stats_empty": "Бұл айда жұмыс жоқ", "pcs": "дана", "pcs_day": "күн", "settled": "Төленген", "month_balance": "{m} балансы", "total_debt_all": "Жалпы қарыз", "paid": "Төленген", "debt": "Қарыз", "st_works": "Жұмыстар", "st_clients": "Клиенттер", "st_debtors": "Қарыздарлар", "debts": "Қарыздар", "empty_all": "Әзірге ештеңе енгізілмеген", "seg_clients": "Клиенттер", "seg_orders": "Тапсырыстар", "search_ph": "Клиент, науқас немесе жұмыс іздеу", "no_works_month": "Бұл айда жұмыс жоқ", "no_orders": "Бұл айда тапсырыс жоқ", "month_acc": "Ай есебі", "month_paid": "Ай ішінде төленген", "total_debt": "Жалпы қарыз", "advance": "Аванс (артық төлем)", "works_title": "Жұмыстар ({n})", "payments": "Төлемдер", "add_pay": "Төлем қосу", "pay_edit": "Төлемді өзгерту", "pay_amount": "Сома", "t_pay_added": "Төлем қосылды", "t_pay_saved": "Төлем сақталды", "t_pay_deleted": "Төлем өшірілді", "t_pay_amount": "Соманы енгізіңіз", "t_backup_ok": "Сақтық көшірме дайын", "sec_lab": "Лаборатория деректері", "urgent": "Шұғыл", "n_prog": "{n} жұмыста", "n_doc": "{n} дәрігер", "due_h": "Бүгін тапсыру", "due_t": "Бүгін", "due_late": "{n} күн кеш", "logo_l": "Логотип", "logo_pick": "Логотип таңдау", "logo_change": "Логотипті ауыстыру", "logo_del": "Логотипті алып тастау", "logo_saved": "Логотип сақталды", "more": "Қосымша", "stats_open": "Статистика", "sg_lab": "Лаборатория", "sg_look": "Сыртқы көрініс", "sg_sec": "Қауіпсіздік", "sg_data": "Деректер", "ord_no": "Тапсырыс", "sh_pick": "Түсті таңдаңыз", "sh_none": "Таңдалмаған", "sh_clear": "Тазалау", "sh_done": "Дайын", "due": "Тапсыру күні", "shade": "Тіс түсі", "shade_ph": "немесе өзіңіз жазыңыз", "view_list": "Тізім", "view_board": "Тақта", "dc_phone": "Телефон", "dc_tg": "Telegram", "dc_ig": "Instagram", "dc_addr": "Мекенжай / клиника", "dc_note": "Ескертпе", "dc_edit": "Карточка", "dc_call": "Қоңырау шалу", "dc_photo": "Сурет таңдау", "dc_photo_del": "Суретті алып тастау", "dc_title": "Дәрігер карточкасы", "dc_saved": "Карточка сақталды", "p_shade": "Түсі", "p_urgent": "ШҰҒЫЛ", "ph_draft": "Фотопротокол", "ph_open": "Фотопротокол", "ph_title": "Фотопротокол", "ph_cam": "Камера", "ph_gal": "Галерея", "ph_add": "+ Сурет қосу", "ph_share": "Бөлісу", "ph_share_all": "Барлығымен бөлісу", "ph_del": "Өшіру", "ph_sure": "Шынымен өшірейін бе?", "ph_empty": "Әзірге сурет жоқ", "ph_note": "Ескертпе (міндетті емес)", "ph_close": "Жабу", "ph_back": "Артқа", "ph_saved": "Сурет сақталды", "ph_fail": "Сурет сақталмады", "ph_shared": "Суреттер жүктелді", "ph_s_qolip": "Қалып", "ph_s_prikus": "Тістем", "ph_s_primerka": "Өлшеп көру", "ph_s_tayyor": "Дайын жұмыс", "ph_s_muammo": "Мәселе", "flt_debt": "Тек қарыздарлар ✕", "sec_price": "Баға тізімі", "pr_title": "Баға тізімі", "pr_add": "+ Қосу", "pr_name": "Атауы", "pr_price": "Бағасы", "pr_pdf": "PDF жасау және жіберу", "pr_save": "Сақтау", "pr_saved": "Бағалар сақталды", "pr_note": "Белгіленген және бағасы бар жолдар PDF-ке кіреді. Бағаға аралық жазуға болады: 15-20.", "pr_empty": "PDF үшін бағасы бар жолдарды таңдаңыз", "pr_new": "Жаңа қызмет", "pr_file": "Бағалар", "pr_incl": "PDF-ке қосу", "pr_reset": "Бастапқы тізімді қайтару", "pr_bring": "Науқастың келуі + қалып", "sec_notes": "Еске салғыштар", "bio_l": "Face ID арқылы ашу", "bio_on": "Face ID қосылды", "bio_off": "Face ID өшірілді", "bio_fail": "Face ID істемеді. PIN енгізіңіз", "bio_na": "Face ID мұнда қолжетімсіз. Қолданбаны телефонның басты экранына орнатып, сол жерден ашыңыз", "bio_note": "Face ID тек орнатылған қолданбада (https) жұмыс істейді. PIN әрдайым қосымша болып қалады.", "over_title": "Мерзімі өткен қарыздар", "over_days": "{n} күн", "nt_on": "Қарыз туралы еске салу", "nt_days": "Неше күннен кейін", "nt_perm": "Хабарландыруға рұқсат беру", "nt_perm_ok": "Рұқсат берілген", "nt_perm_no": "Рұқсат берілмеген", "nt_note": "Қарыз осы мерзімнен асса, қолданба ашылғанда Басты бетте қызыл тізім шығады, қолданба белгішесінде сан көрінеді, рұқсат берілсе күніне бір рет хабарландыру көрсетіледі. Қолданба жабық кезде өзі хабар жібере алмайды: ол үшін сервер керек.", "nt_title": "Қарыз мерзімі өтті", "nt_body": "{n} клиенттің қарызы {d} күннен асты", "glass_l": "Мөлдірлік (Liquid Glass)", "glass_clear": "Мөлдір", "glass_tint": "Боялған", "glass_note": "Төменгі мәзір, + түймесі, тақырып және терезелердің шыны әсері. Жүгірткі iOS сияқты: мөлдірден тұтас түске дейін.", "sec_pin": "PIN код", "pin_on": "Қосулы", "pin_off": "Өшірулі", "pin_enter": "PIN кодты енгізіңіз", "pin_new": "Жаңа PIN код (4 сан)", "pin_again": "PIN кодты қайталаңыз", "pin_old": "Қазіргі PIN кодты енгізіңіз", "pin_wrong": "PIN қате", "pin_mismatch": "Кодтар сәйкес келмеді", "pin_saved": "PIN код қосылды", "pin_removed": "PIN код өшірілді", "pin_set": "PIN кодты қосу", "pin_change": "PIN кодты өзгерту", "pin_remove": "PIN кодты өшіру", "pin_info": "PIN қолданба ашылғанда және фонда бір минуттан артық тұрғанда сұралады. Код тек осы құрылғыда сақталады және қалпына келтірілмейді, сондықтан алдымен сақтық көшірме жасаңыз.", "pin_cancel": "Бас тарту", "sec_data": "Деректер", "row_backup": "Сақтық көшірме", "row_restore": "Деректерді қалпына келтіру", "about": "Бағдарлама туралы", "version": "Нұсқа", "sec_lang": "Тіл", "sec_mode": "Жұмыс режимі", "sec_pdf": "PDF", "pdf_note": "PDF есепте лаборатория атауы, телефон және мекенжай шығады. PDF-ті Есептер бөлімінде клиентті ашып жасайсыз.", "settings": "Баптаулар", "cur_label": "Валюта", "jaw_split": "Әртүрлі түрлер", "price_up": "Жоғарғы жақ бағасы", "price_low": "Төменгі жақ бағасы", "note": "Ескертпе (міндетті емес)", "p_note": "Ескертпе", "banner": "PDF есептің жоғарғы жағында лаборатория атауы мен телефон шығуы үшін алдымен Баптауларды толтырыңыз.", "fill": "Баптау", "lab_name": "Лаборатория атауы", "phone": "Телефон", "address": "Мекенжай (міндетті емес)", "save": "Сақтау", "backup": "Сақтық көшірме", "backup_dl": "Жүктеп алу", "backup_restore": "Қалпына келтіру", "backup_note": "Деректер осы телефонда сақталады. Уақыт-уақыты сақтық көшірме жасап тұрыңыз.", "works_money": "{n} жұмыс · {sum}", "doctor": "Дәрігер немесе клиника", "patient": "Науқас аты", "new_work": "Жаңа жұмыс", "edit_work": "Жұмысты өзгерту", "step1": "Дәрігер және науқас", "step2": "Жұмыс", "step3": "Саны және бағасы", "jaw": "Қай жақ", "jaw_up": "Жоғарғы жақ", "jaw_low": "Төменгі жақ", "jaw_both": "Екі жақ", "teeth_toggle": "Тістерді белгілеу (міндетті емес)", "teeth_hide": "Тістерді жасыру", "clear": "Тазалау", "q1": "Жоғарғы оң", "q2": "Жоғарғы сол", "q3": "Төменгі сол", "q4": "Төменгі оң", "type": "Жұмыс түрі", "pick_type": "Жұмыс түрін таңдаңыз", "theme": "Көрініс", "th_auto": "Авто", "th_light": "Жарық", "th_dark": "Қараңғы", "next": "Келесі", "back": "Артқа", "t_names": "Дәрігер мен науқас атын енгізіңіз", "other": "Басқа…", "type_ph": "Жұмыс түрін жазыңыз", "ty_qisman": "Ішінара алмалы протез", "ty_toliq": "Толық алмалы протез", "ty_bioplast": "Биопласт", "ty_termoplast": "Термопласт", "ty_kapalak": "«Көбелек» микропротезі", "ty_bugel": "Бюгель протез", "ty_attachment": "Атачменті протез", "ty_tamir": "Жөндеу", "ty_qoshiq": "Жеке қасық", "ty_emax": "E-max", "ty_zirkon": "Цирконий", "ty_pmma": "PMMA", "ty_mk": "Металлокерамика (МК)", "ty_implant": "Имплантқа тәж", "ty_vkladka": "Вкладка (inlay / onlay)", "ty_venir": "Винир", "ty_kultevaya": "Культевая вкладка", "cat_rem": "Алмалы протездер", "cat_fix": "Алынбайтын протездер", "date": "Күні", "qty": "Саны", "price": "1 данасының бағасы", "sum": "Сома", "add": "Қосу", "cancel": "Бас тарту", "del": "Өшіру", "del_sure": "Шынымен өшірілсін бе?", "recent": "Соңғы есептер", "recent_hint": "Өзгерту үшін басыңыз", "month_total": "Ай бойынша жиыны", "add_first": "Бірінші жұмысты қосу", "empty_t": "{month} үшін жұмыс енгізілмеген", "empty_p": "Бірінші жұмысты «Қосу» бөлімінде енгізіңіз. Жұмыстар дәрігер немесе клиника бойынша топтастырылады, ай соңында жалпы есеп PDF болып дайын болады.", "th_date": "Күні", "th_patient": "Науқас", "th_formula": "Формула", "th_type": "Жұмыс түрі", "th_qty": "Саны", "th_price": "Бағасы", "th_sum": "Сома", "rows_note": "{n} жұмыс · өзгерту үшін жолды басыңыз", "total_cap": "{doc} · {month} · барлығы {q} дана", "pdf_btn": "PDF есеп жасау", "pdf_busy": "Дайындалуда…", "pdf_lang": "PDF тілі", "pdf_na": "PDF сақтау бұл көріністе қолжетімсіз.", "pdf_open": "PDF түспесе:", "pdf_open_a": "PDF-ті браузерде ашу", "t_added": "Қосылды", "t_saved": "Сақталды", "t_deleted": "Өшірілді", "t_type": "Жұмыс түрін таңдаңыз", "t_set_saved": "Баптаулар сақталды", "t_pdf_ok": "PDF дайын. Дәрігерге Telegram немесе басқа қолданба арқылы жіберіңіз.", "t_pdf_fail": "PDF сақталмады", "t_need_set": "Алдымен лаборатория атауы мен телефон нөмірін енгізіңіз.", "t_restored": "Қалпына келтірілді: {n} жұмыс", "t_bad_file": "Сақтық көшірме файлы бұзылған", "t_fail": "Сақталмады", "p_doc_title": "Есеп-шот", "p_doctor": "Дәрігер / клиника", "p_period": "Кезең", "p_date": "Есеп күні", "p_qty_total": "Барлық жұмыс: {n} дана", "p_total": "Ай үшін жалпы төлем", "p_sum": "Жиыны:", "p_phone": "Тел", "p_file": "Esep", "p_who": "dariger"}
   };
   var REM_KEYS = ["qisman", "toliq", "bioplast", "termoplast", "kapalak", "bugel", "attachment", "tamir", "qoshiq"];
@@ -650,7 +709,9 @@ h1 { font-size: 34px; letter-spacing: -.026em; }
     var ts = teethStr(r.teeth); if (ts) parts.push(r.jaw ? "(" + ts + ")" : ts);
     return parts.join(" ");
   }
-  function norm(r) { if (r && TYPE_ALIAS[r.type]) r.type = TYPE_ALIAS[r.type]; return r; }
+  function fixD(v) { var m = typeof v === "string" && v.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/); return m ? m[1] + "-" + pad(m[2]) + "-" + pad(m[3]) : v; }
+  function normD(x) { if (x && x.date) x.date = fixD(x.date); return x; }
+  function norm(r) { if (r) { if (TYPE_ALIAS[r.type]) r.type = TYPE_ALIAS[r.type]; if (r.date) r.date = fixD(r.date); if (r.due) r.due = fixD(r.due); } return r; }
   function newDraft(doctor, date) {
     var last = recent()[0]; ui.step = 1; ui.more = undefined; ui.shsheet = false; ui.dph = { items: [], step: "qolip" };
     return { id: "", doctor: doctor || "", patient: "", jaw: "", teeth: [], teethOpen: false, type: "", custom: false, qty: 1, qtyTouched: false, price: "", date: date || "",
@@ -669,11 +730,78 @@ h1 { font-size: 34px; letter-spacing: -.026em; }
   function lsLoad() {
     try { rows = (JSON.parse(localStorage.getItem(LS_ROWS)) || []).map(norm); } catch (e) { rows = []; }
     try { var s = JSON.parse(localStorage.getItem(LS_SET)); if (s) settings = Object.assign(settings, s); } catch (e) {}
-    try { pays = JSON.parse(localStorage.getItem(LS_PAY)) || []; } catch (e) { pays = []; }
-    try { exps = JSON.parse(localStorage.getItem(LS_EXP)) || []; } catch (e) { exps = []; }
+    try { pays = (JSON.parse(localStorage.getItem(LS_PAY)) || []).map(normD); } catch (e) { pays = []; }
+    try { exps = (JSON.parse(localStorage.getItem(LS_EXP)) || []).map(normD); } catch (e) { exps = []; }
     try { tasks = JSON.parse(localStorage.getItem(LS_TASK)) || []; } catch (e) { tasks = []; }
   }
-  function lsSave() { try { localStorage.setItem(LS_ROWS, JSON.stringify(rows)); localStorage.setItem(LS_SET, JSON.stringify(settings)); localStorage.setItem(LS_PAY, JSON.stringify(pays)); localStorage.setItem(LS_EXP, JSON.stringify(exps)); localStorage.setItem(LS_TASK, JSON.stringify(tasks)); } catch (e) {} }
+  function lsSave() { try { localStorage.setItem(LS_ROWS, JSON.stringify(rows)); localStorage.setItem(LS_SET, JSON.stringify(settings)); localStorage.setItem(LS_PAY, JSON.stringify(pays)); localStorage.setItem(LS_EXP, JSON.stringify(exps)); localStorage.setItem(LS_TASK, JSON.stringify(tasks)); saveErr(false); } catch (e) { saveErr(true); } }
+  function saveErr(on) {
+    var el = document.getElementById("saveerr");
+    if (!on) { if (el) el.remove(); return; }
+    if (!el) { el = document.createElement("div"); el.id = "saveerr"; el.className = "saveerr"; document.body.appendChild(el); }
+    el.innerHTML = '<span>' + esc(t("save_err")) + '</span><button type="button" data-act="backup">' + esc(t("save_err_b")) + '</button>';
+  }
+  var LS_BK = "protez-hisob-lastbk-v1", LS_BKL = "protez-hisob-bklater-v1";
+  function lastBk() { try { return localStorage.getItem(LS_BK) || ""; } catch (e) { return ""; } }
+  function bkMark() { try { localStorage.setItem(LS_BK, today()); localStorage.removeItem(LS_BKL); } catch (e) {} }
+  function bkDays() { var l = lastBk(); if (!l) return -1; var d = Date.parse(l + "T00:00:00"); return isFinite(d) ? Math.floor((Date.now() - d) / 864e5) : -1; }
+  function bkDue() {
+    if (db || !rows.length) return false;
+    try { var z = Number(localStorage.getItem(LS_BKL) || 0); if (z && Date.now() - z < 3 * 864e5) return false; } catch (e) {}
+    var d = bkDays(); return d < 0 || d >= 14;
+  }
+  function okId(v) { return typeof v === "string" && /^[A-Za-z0-9_\-]{1,64}$/.test(v); }
+  function cS(v, m) { return String(v == null ? "" : v).slice(0, m || 300); }
+  function cN(v) { v = Number(v); return isFinite(v) ? v : 0; }
+  function cCur(v) { return v === "USD" ? "USD" : "UZS"; }
+  function cleanBackup(j) {
+    if (!j || typeof j !== "object" || Array.isArray(j)) return null;
+    if (!Array.isArray(j.rows) && !Array.isArray(j.pays)) return null;
+    var A = function (x) { return Array.isArray(x) ? x : []; }, o = { rows: [], pays: [], exps: [], tasks: [], settings: null, prefs: null };
+    A(j.rows).forEach(function (r) {
+      if (!r || typeof r !== "object" || !okId(r.id)) return;
+      var c = Object.assign({}, r);
+      c.doctor = cS(r.doctor, 120); c.patient = cS(r.patient, 120); c.type = cS(r.type, 120); c.note = cS(r.note, 1000); c.shade = cS(r.shade, 40); c.due = cS(r.due, 10); c.date = fixD(cS(r.date, 10));
+      c.qty = cN(r.qty); c.price = cN(r.price); c.no = cN(r.no); c.createdAt = cN(r.createdAt); c.urgent = !!r.urgent;
+      if (r.cur) c.cur = cCur(r.cur); else delete c.cur;
+      if (STATUSES.indexOf(r.status) >= 0) c.status = r.status; else delete c.status;
+      c.teeth = A(r.teeth).filter(function (x) { return typeof x === "number" || typeof x === "string"; }).slice(0, 64);
+      c.orderId = r.orderId && okId(String(r.orderId)) ? String(r.orderId) : "";
+      c.jaw = cS(r.jaw, 12);
+      o.rows.push(c);
+    });
+    A(j.pays).forEach(function (q) { if (!q || typeof q !== "object" || !okId(q.id)) return; var c = Object.assign({}, q); c.doctor = cS(q.doctor, 120); c.amount = cN(q.amount); c.cur = cCur(q.cur); c.date = fixD(cS(q.date, 10)); c.note = cS(q.note, 500); o.pays.push(c); });
+    A(j.exps).forEach(function (q) { if (!q || typeof q !== "object" || !okId(q.id)) return; var c = Object.assign({}, q); c.kind = cS(q.kind, 20); c.amount = cN(q.amount); c.cur = cCur(q.cur); c.date = fixD(cS(q.date, 10)); c.note = cS(q.note, 500); c.createdAt = cN(q.createdAt); o.exps.push(c); });
+    A(j.tasks).forEach(function (q) { if (!q || typeof q !== "object" || !okId(q.id)) return; var c = Object.assign({}, q); c.text = cS(q.text, 200); c.done = !!q.done; c.doneAt = cN(q.doneAt); c.createdAt = cN(q.createdAt); c.orderKey = cS(q.orderKey, 80); c.no = cN(q.no); c.doctor = cS(q.doctor, 120); c.patient = cS(q.patient, 120); o.tasks.push(c); });
+    if (j.settings && typeof j.settings === "object" && !Array.isArray(j.settings)) {
+      var st = Object.assign({}, j.settings);
+      ["labName", "phone", "address", "instagram", "telegram"].forEach(function (k) { if (k in st) st[k] = cS(st[k], 200); });
+      if (st.logo && !(typeof st.logo === "string" && st.logo.indexOf("data:image/") === 0 && st.logo.length < 3e6)) st.logo = "";
+      o.settings = st;
+    }
+    var pf = j.prefs; if (pf && typeof pf === "object") {
+      o.prefs = { lang: cS(pf.lang, 4), theme: cS(pf.theme, 6), hero: cS(pf.hero, 12), pdflang: cS(pf.pdflang, 4), fx: pf.fx && typeof pf.fx === "object" ? { on: pf.fx.on !== false, disp: pf.fx.disp === "USD" ? "USD" : "UZS" } : null,
+        chips: A(pf.chips).filter(function (x) { return typeof x === "string"; }).map(function (x) { return x.slice(0, 40); }).slice(0, 40) };
+    }
+    return o;
+  }
+  function applyPrefs(pf) {
+    if (!pf) return;
+    try {
+      if (LANGS.some(function (x) { return x[0] === pf.lang; })) { lang = pf.lang; localStorage.setItem(LS_LANG, lang); }
+      if (["auto", "light", "dark"].indexOf(pf.theme) >= 0) { themeMode = pf.theme; localStorage.setItem(LS_THEME, themeMode); }
+      if (pf.hero && HEROES[pf.hero]) { heroKey = pf.hero; localStorage.setItem(LS_HERO, heroKey); }
+      if (LANGS.some(function (x) { return x[0] === pf.pdflang; })) { ui.pdfLang = pf.pdflang; localStorage.setItem(LS_PDFL, ui.pdfLang); }
+      if (pf.fx) { fx.on = pf.fx.on; fx.disp = pf.fx.disp; fxSave(); fxFetch(); }
+      if (pf.chips && pf.chips.length) localStorage.setItem(LS_CHIPS, JSON.stringify(pf.chips));
+      applyTheme();
+    } catch (e) {}
+  }
+  function backupPrefs() {
+    var ch = []; try { ch = JSON.parse(localStorage.getItem(LS_CHIPS)) || []; } catch (e) {}
+    return { lang: lang, theme: themeMode, hero: heroKey, pdflang: ui.pdfLang, fx: { on: fx.on, disp: fx.disp }, chips: ch };
+  }
+  function mergeById(arr, items) { items.forEach(function (it) { var i = arr.findIndex(function (x) { return x.id === it.id; }); if (i >= 0) arr[i] = it; else arr.push(it); }); }
   function saveRow(r) {
     if (db) return db.collection(COL).doc(r.id).set(r).catch(function (e) { toast(t("t_fail") + " (" + ((e && e.code) || "!") + ")"); });
     var i = rows.findIndex(function (x) { return x.id === r.id; });
@@ -793,6 +921,7 @@ h1 { font-size: 34px; letter-spacing: -.026em; }
     var inSet = ui.tab === "settings" && !!ui.setPage;
     if (inSet) $("#title").textContent = t({ lab: "sec_lab", lang: "sec_lang", mode: "sec_mode", hero: "hero_l", pdf: "sec_pdf", data: "sec_data", about: "about", pin: "sec_pin", fx: "fx_l", price: "sec_price", g_lab: "sg_lab", g_look: "sg_look", g_sec: "sg_sec", g_data: "sg_data" }[ui.setPage]);
     var b = $("#back"); b.hidden = !(inClient || inSet || inToday || inNotif); b.textContent = "‹ " + (inToday || inNotif ? t("tab_home") : inSet ? ((ui.setPage === "lang" || ui.setPage === "mode" || ui.setPage === "hero") ? t("sg_look") : t("tab_settings")) : t("tab_report"));
+    var hsr = $("#hsearch"); if (hsr) { var hqi = $("#hq"); var onHome = ui.tab === "home" && !inToday && !inNotif, sOpen = !!(ui.hsOpen || (ui.hq || "").trim()); hsr.hidden = !(onHome && sOpen); var sb = $("#hsbtn"); if (sb) sb.hidden = !(onHome && !sOpen); if (hqi) { hqi.placeholder = t("srch_ph"); if (document.activeElement !== hqi && hqi.value !== (ui.hq || "")) hqi.value = ui.hq || ""; } }
     var bl = $("#bell"); if (bl) { var showB = ui.tab === "home" && !inToday && !inNotif; bl.hidden = !showB; var tp2 = $(".top"); if (tp2) tp2.classList.toggle("hasbell", showB); if (showB) { var uc = unseenCount(); var bi = $("#bellbadge"); bi.textContent = uc > 9 ? "9+" : uc; bi.hidden = !uc; } }
     var fab = $("#fab"); fab.hidden = true; fab.setAttribute("aria-label", t("tab_add"));
     var tabs = ["home", "report", "add", "stats", "settings"];
@@ -809,7 +938,7 @@ h1 { font-size: 34px; letter-spacing: -.026em; }
     var d = ui.draft;
     if (!d.date) d.date = defaultDate();
     var h = ui.tab === "home" ? (ui.notif ? notifView() : ui.today ? todayView() : homeView()) : ui.tab === "report" ? reportView() : ui.tab === "stats" ? statsView() : ui.tab === "add" ? addView() : settingsView();
-    h += (ui.tab === "add" ? sheetHtml() : "") + paySheetHtml() + expSheetHtml() + tkAddSheetHtml() + tkConfirmHtml() + photoSheetHtml() + docSheetHtml() + shadeSheetHtml();
+    h += (ui.tab === "add" ? sheetHtml() : "") + paySheetHtml() + expSheetHtml() + tkAddSheetHtml() + pdfSheetHtml() + tkConfirmHtml() + photoSheetHtml() + docSheetHtml() + shadeSheetHtml();
     main.innerHTML = h;
     updateSum();
   }
@@ -924,6 +1053,14 @@ h1 { font-size: 34px; letter-spacing: -.026em; }
     if (ui.tkNew) h += '<div class="tknew"><input id="tk-new" placeholder="' + esc(t("tk_name_ph")) + '" value="' + esc(ui.tkText || "") + '"><button type="button" class="btn primary" data-act="tk-save-chip">' + esc(t("tk_save")) + '</button></div>';
     return h + '</div></div>';
   }
+  function pdfSheetHtml() {
+    if (!ui.pdfSheet || !ui.client) return "";
+    var d = ui.client, nm = live(rows.filter(function (r) { return r.doctor === d && (r.date || "").slice(0, 7) === ui.month; })).length, na = live(rows.filter(function (r) { return r.doctor === d; })).length;
+    return '<div class="sheet-bg" data-pdfclose="1"></div><div class="sheet" role="dialog"><h3>' + esc(t("pdf_pick")) + '</h3><div class="group">' +
+      '<button type="button" class="srow" data-pdfgo="m"><span>' + esc(t("pdf_m")) + ' \u00b7 ' + esc(monthLabel(ui.month)) + '</span><span class="val">' + esc(t("st_n", { n: nm })) + '</span></button>' +
+      '<button type="button" class="srow" data-pdfgo="all"><span>' + esc(t("pdf_all")) + '</span><span class="val">' + esc(t("st_n", { n: na })) + '</span></button></div>' +
+      '<p class="note" style="padding:0 4px">' + esc(t("pdf_note")) + '</p></div>';
+  }
   function tkConfirmHtml() {
     if (!ui.tkConfirm) return "";
     return '<div class="sheet-bg" data-tkclose="1"></div><div class="alertbox" role="alertdialog" aria-label="' + esc(t("tk_del_q")) + '"><p>' + esc(t("tk_del_q")) + '</p><div class="alertbtns"><button type="button" data-tkclose="1">' + esc(t("tk_no")) + '</button><button type="button" class="red" data-act="tk-del-yes">' + esc(t("tk_yes")) + '</button></div></div>';
@@ -955,13 +1092,124 @@ h1 { font-size: 34px; letter-spacing: -.026em; }
   }
   function atName(v) { v = String(v || "").trim().replace(/^https?:\/\/(www\.)?(instagram\.com|t\.me)\//i, "").replace(/\/$/, ""); return v ? (v.charAt(0) === "@" ? v : "@" + v) : ""; }
   function labSocial(lines) { if (settings.instagram) lines.push("Instagram: " + atName(settings.instagram)); if (settings.telegram) lines.push("Telegram: " + atName(settings.telegram)); }
+  /* ---------- Statistika page ---------- */
+  function spMonths(per, mo) {
+    var p = mo.split("-").map(Number), y = p[0], m = p[1], out = [], i, from, n;
+    if (per === "y") { from = 1; n = 12; } else if (per === "q") { from = Math.floor((m - 1) / 3) * 3 + 1; n = 3; } else { from = m; n = 1; }
+    for (i = 0; i < n; i++) out.push(y + "-" + pad(from + i));
+    return out;
+  }
+  function spShift(ms, k) { var p = ms[0].split("-").map(Number); return ms.map(function (_, i) { var d = new Date(p[0], p[1] - 1 + i + k * ms.length, 1); return d.getFullYear() + "-" + pad(d.getMonth() + 1); }); }
+  function spRows(ms) { return live(rows.filter(function (r) { return ms.indexOf((r.date || "").slice(0, 7)) >= 0; })); }
+  function spExps(ms) { return exps.filter(function (x) { return ms.indexOf((x.date || "").slice(0, 7)) >= 0; }); }
+  function spLabel(per, ms) {
+    if (per === "m") return monthLabel(ms[0]);
+    var y = ms[0].slice(0, 4);
+    return per === "y" ? y : t("q_lbl", { q: Math.floor((Number(ms[0].slice(5)) - 1) / 3) + 1, y: y });
+  }
+  function spParts(rs, ms) {
+    var rev = {}; curList(rs, []).forEach(function (x) { rev[x[0]] = x[1]; });
+    var ex = sumCur(spExps(ms)), cs = ["UZS", "USD"].filter(function (c) { return rev[c] || ex[c]; });
+    return { rev: rev, ex: ex, cs: cs, net: cs.map(function (c) { return [c, (rev[c] || 0) - (ex[c] || 0)]; }) };
+  }
+  function mShort(k) {
+    var i = Number(k.slice(5)) - 1, L = I18N[lang] && I18N[lang].months ? lang : "uz";
+    if (L === "uz" || L === "uz2") return ["Yan", "Fev", "Mar", "Apr", "May", "Iyn", "Iyl", "Avg", "Sen", "Okt", "Noy", "Dek"][i];
+    return I18N[L].months[i].slice(0, 3);
+  }
+  function kfmt(n) { n = Math.abs(n); return n >= 1e6 ? (Math.round(n / 1e5) / 10) + "M" : n >= 1e3 ? Math.round(n / 1e3) + "K" : String(Math.round(n)); }
+  function spChart(per, ms) {
+    var keys, last = ms[ms.length - 1], p = last.split("-").map(Number), i, d;
+    if (per === "y") keys = spMonths("y", last);
+    else { keys = []; for (i = 5; i >= 0; i--) { d = new Date(p[0], p[1] - 1 - i, 1); keys.push(d.getFullYear() + "-" + pad(d.getMonth() + 1)); } }
+    var any = rows.some(function (r) { return r.cur === "UZS" || !r.cur; }), cur = fxActive() ? fx.disp : (any ? "UZS" : "USD");
+    var vals = keys.map(function (k) { var l = rows.filter(function (r) { return (r.date || "").slice(0, 7) === k; }); return totalsBy(l).filter(function (x) { return x[0] === cur; }).reduce(function (a, x) { return a + x[1]; }, 0); });
+    var mx = Math.max.apply(null, vals.concat([1]));
+    var h = '<div class="sec"><h2>' + esc(t("st_chart")) + '</h2></div><div class="card"><div class="bars">';
+    keys.forEach(function (k, j) {
+      h += '<button type="button" class="bar' + (ms.indexOf(k) >= 0 ? " on" : "") + '" data-mset="' + k + '"><small>' + (vals[j] ? esc(kfmt(vals[j])) : "") + '</small><i style="height:' + Math.max(vals[j] ? 4 : 2, Math.round(vals[j] / mx * 100)) + 'px"></i><span>' + esc(mShort(k)) + '</span></button>';
+    });
+    return h + '</div><p class="note" style="margin:8px 0 0">' + esc(cur) + '</p></div>';
+  }
+  function spExpBlock(ms) {
+    var me = spExps(ms).sort(function (a, b) { return (b.date || "") < (a.date || "") ? -1 : 1; });
+    var h = '<div class="sec" id="exps"><h2>' + esc(t("exp_title")) + '</h2><button class="more" data-act="exp-new">+ ' + esc(t("exp_add")) + '</button></div>';
+    if (!me.length) return h + '<div class="group"><div class="empty">' + esc(t("exp_none")) + '</div></div>';
+    var byK = EXPK.map(function (k) { var l = me.filter(function (x) { return (EXPK.indexOf(x.kind) >= 0 ? x.kind : "other") === k; }); return [k, sumCur(l)]; }).filter(function (x) { return Object.keys(x[1]).length; });
+    h += '<div class="group">' + byK.map(function (x) { return '<div class="kv"><span>' + esc(t("exp_k_" + x[0])) + '</span><b>' + esc(moneyIn(x[1], ["UZS", "USD"].filter(function (c) { return x[1][c]; }))) + '</b></div>'; }).join("") +
+      '<button type="button" class="srow" data-act="exp-all"><span style="color:var(--accent)">' + esc(ui.expAll ? t("exp_less") : t("exp_all", { n: me.length })) + '</span></button></div>';
+    if (ui.expAll) h += '<div class="group">' + me.map(function (x) {
+      var k = EXPK.indexOf(x.kind) >= 0 ? x.kind : "other";
+      return '<button class="li" data-expedit="' + x.id + '"><span class="li-main"><b>' + esc(t("exp_k_" + k)) + '</b><small>' + esc(dm(x.date) + (x.note ? " · " + x.note : "")) + '</small></span><span class="li-amt debt">' + esc(moneyC(x.amount, x.cur)) + '</span><span class="chev">›</span></button>';
+    }).join("") + '</div>';
+    return h;
+  }
+  function spDoctors(rs) {
+    var g = {}, order = [], rate = fx.rate > 0 ? fx.rate : 12000;
+    rs.forEach(function (r) { var k = r.doctor || "—"; if (!g[k]) { g[k] = { name: k, list: [] }; order.push(k); } g[k].list.push(r); });
+    var arr = order.map(function (k) { var x = g[k]; x.v = totalsBy(x.list, true).reduce(function (a, c) { return a + (c[0] === "USD" ? c[1] * rate : c[1]); }, 0); return x; }).sort(function (a, b) { return b.v - a.v; });
+    var h = '<div class="sec"><h2>' + esc(t("st_docs")) + '</h2></div>';
+    if (!arr.length) return h + '<div class="group"><div class="empty">' + esc(t("stats_empty")) + '</div></div>';
+    var mx = arr[0].v || 1;
+    return h + '<div class="group">' + arr.map(function (x, i) {
+      var dt = debtText(ledgerOf(x.name));
+      return '<button type="button" class="stat-row rank" data-client="' + esc(x.name) + '"><b><em class="rk">' + (i + 1) + '</em>' + esc(x.name) + '</b><span>' + esc(totalsText(x.list)) + '</span><small>' + esc(t("st_n", { n: x.list.length })) + '</small><small class="' + (dt ? "debt" : "") + '" style="text-align:right">' + esc(dt ? t("debt") + ": " + dt : "") + '</small><span class="stat-bar"><i style="display:block;height:100%;width:' + Math.max(2, Math.round(x.v / mx * 100)) + '%;background:var(--accent)"></i></span></button>';
+    }).join("") + '</div>';
+  }
   function statsView() {
-    var rsM = live(inMonth());
-    return '<div class="toprow">' + monthStepper() + '</div>' + financeHtml(rsM) + (rsM.length ? statsHtml(rsM) : "");
+    var per = ui.sper === "q" || ui.sper === "y" ? ui.sper : "m", tab = ui.stab === "docs" || ui.stab === "types" ? ui.stab : "all";
+    var ms = spMonths(per, ui.month), rs = spRows(ms), f = spParts(rs, ms);
+    var prs = spRows(spShift(ms, -1)), pf = spParts(prs, spShift(ms, -1)), c0 = f.cs[0], delta = "";
+    if (c0 && pf.rev[c0] > 0) { var pc = Math.round(((f.rev[c0] || 0) - pf.rev[c0]) / pf.rev[c0] * 100); delta = '<small class="' + (pc >= 0 ? "good" : "debt") + '">' + (pc >= 0 ? "\u25b2 " : "\u25bc ") + Math.abs(pc) + '%</small>'; }
+    var h = '<div class="seg" role="group" style="margin-bottom:10px">' + [["m", t("per_m")], ["q", t("per_q")], ["y", t("per_y")]].map(function (x) { return '<button type="button" data-sper="' + x[0] + '" aria-pressed="' + (per === x[0]) + '">' + esc(x[1]) + '</button>'; }).join("") + '</div>';
+    h += '<div class="mstep" style="margin-bottom:12px"><button data-sshift="-1" aria-label="‹">‹</button><b>' + esc(spLabel(per, ms)) + '</b><button data-sshift="1" aria-label="›">›</button></div>';
+    h += '<div class="dsum"><div><span>' + esc(t("fin_rev")) + '</span><b>' + esc(moneyIn(f.rev, f.cs)) + '</b>' + delta + '</div><div><span>' + esc(t("fin_exp")) + '</span><b class="debt">' + esc(moneyIn(f.ex, f.cs)) + '</b></div><div><span>' + esc(t("fin_net")) + '</span><b class="' + (f.net.some(function (x) { return x[1] < 0; }) ? "debt" : "good") + '">' + esc(f.net.length ? f.net.map(function (x) { return moneyC(x[1], x[0]); }).join(" + ") : moneyC(0, dispCur("UZS"))) + '</b></div></div>';
+    h += '<div class="seg" role="group" style="margin:12px 0">' + [["all", t("st_all")], ["docs", t("st_docs")], ["types", t("st_types")]].map(function (x) { return '<button type="button" data-stab="' + x[0] + '" aria-pressed="' + (tab === x[0]) + '">' + esc(x[1]) + '</button>'; }).join("") + '</div>';
+    if (tab === "all") h += spChart(per, ms) + spExpBlock(ms);
+    else if (tab === "docs") h += spDoctors(rs);
+    else h += rs.length ? statsHtml(rs) : '<div class="group"><div class="empty">' + esc(t("stats_empty")) + '</div></div>';
+    return h;
+  }
+  function nz(v) { return String(v == null ? "" : v).toLowerCase().replace(/[\u02bb\u02bc'\u2019\u2018`\u00b4]/g, "").replace(/\u00f6/g, "o").replace(/\u011f/g, "g").replace(/\u015f/g, "sh").replace(/\u00e7/g, "ch"); }
+  function hit(hay, qs) { var z = nz(hay); return qs.every(function (w) { return z.indexOf(w) >= 0; }); }
+  function srchPages() {
+    return [
+      ["tab:stats", t("tab_stats"), "statistika statistics статистика tushum foyda grafik reyting chorak yil"],
+      ["tab:report", t("tab_report"), "hisob doktorlar qarz klient счета врачи"],
+      ["new", t("ttl_add"), "yangi hisob qoshish buyurtma new order"],
+      ["today", t("due_t"), "bugun vazifa topshiriq eslatma tasks"],
+      ["notif", t("bell_l"), "bildirishnoma qongiroq notifications"],
+      ["exp", t("exp_title"), "xarajat material ijara yetkazib expense"],
+      ["set:lab", t("sec_lab"), "laboratoriya logo telefon manzil instagram telegram lab"],
+      ["set:lang", t("sec_lang"), "til language язык ozbekcha русский english"],
+      ["set:mode", t("sec_mode"), "ish rejimi mode"],
+      ["set:hero", t("hero_l"), "balans foni ko'rinish mavzu tema fon"],
+      ["set:g_look", t("sg_look"), "korinish dizayn tun rejimi dark light"],
+      ["set:pdf", t("sec_pdf"), "pdf til hisob pdf"],
+      ["set:price", t("sec_price"), "narx royxati price list"],
+      ["set:data", t("sec_data"), "malumotlar zaxira backup tiklash restore"],
+      ["set:pin", t("sec_pin"), "pin face id xavfsizlik kod parol"],
+      ["set:fx", t("fx_l"), "valyuta kurs dollar usd uzs konvertatsiya markaziy bank"]
+    ];
+  }
+  function homeSearchHtml(q) {
+    var qs = nz(q).split(/\s+/).filter(Boolean); if (!qs.length) return "";
+    var h = "", o = rows.filter(function (r) { return hit([r.patient, r.doctor, typeLabel(lang, r.type), r.note, r.shade, noText(r), r.no].join(" "), qs); }).sort(function (a, b) { return (b.date || "") < (a.date || "") ? -1 : 1; });
+    var ds = allClients().filter(function (n) { return hit(n, qs); });
+    var pg = srchPages().filter(function (x) { return hit(x[1] + " " + x[2], qs); });
+    var py = pays.filter(function (x) { return hit([x.doctor, x.note, x.amount, x.date].join(" "), qs); }).slice(0, 6), ex = exps.filter(function (x) { return hit([t("exp_k_" + (EXPK.indexOf(x.kind) >= 0 ? x.kind : "other")), x.note, x.amount, x.date].join(" "), qs); }).slice(0, 6);
+    if (o.length) h += '<div class="sec"><h2>' + esc(t("srch_orders")) + '</h2></div><div class="group">' + liList(o.slice(0, 8), true) + (o.length > 8 ? '<div class="empty" style="padding:10px">' + esc(t("srch_more", { n: o.length - 8 })) + '</div>' : "") + '</div>';
+    if (ds.length) h += '<div class="sec"><h2>' + esc(t("srch_docs")) + '</h2></div><div class="group">' + ds.slice(0, 8).map(clientRow).join("") + '</div>';
+    if (py.length || ex.length) h += '<div class="sec"><h2>' + esc(t("srch_pay")) + '</h2></div><div class="group">' +
+      py.map(function (x) { return '<button class="li" data-sgo="pay:' + esc(x.doctor) + '"><span class="li-main"><b>' + esc(x.doctor) + '</b><small>' + esc(dfull(x.date) + (x.note ? " \u00b7 " + x.note : "")) + '</small></span><span class="li-amt good">' + esc(moneyC(x.amount, x.cur)) + '</span><span class="chev">\u203a</span></button>'; }).join("") +
+      ex.map(function (x) { return '<button class="li" data-sgo="exp:' + esc(x.id) + '"><span class="li-main"><b>' + esc(t("exp_k_" + (EXPK.indexOf(x.kind) >= 0 ? x.kind : "other"))) + '</b><small>' + esc(dfull(x.date) + (x.note ? " \u00b7 " + x.note : "")) + '</small></span><span class="li-amt debt">' + esc(moneyC(x.amount, x.cur)) + '</span><span class="chev">\u203a</span></button>'; }).join("") + '</div>';
+    if (pg.length) h += '<div class="sec"><h2>' + esc(t("srch_pages")) + '</h2></div><div class="group">' + pg.map(function (x) { return '<button type="button" class="srow" data-sgo="' + esc(x[0]) + '"><span>' + esc(x[1]) + '</span><span class="chev">\u203a</span></button>'; }).join("") + '</div>';
+    return h || '<div class="group"><div class="empty">' + esc(t("srch_none")) + '</div></div>';
   }
   function homeView() {
     var h = "";
     if (needSettings()) h += '<div class="banner"><span>' + esc(t("banner")) + '</span><button class="btn" data-tab="settings">' + esc(t("fill")) + '</button></div>';
+    if (bkDue()) h += '<div class="banner"><span>' + esc(bkDays() < 0 ? t("bk_never") : t("bk_old", { n: bkDays() })) + '</span><button class="btn" data-act="backup">' + esc(t("bk_do")) + '</button><button class="btn" data-act="bk-later">' + esc(t("bk_later")) + '</button></div>';
     var rsM = live(inMonth()), psM = pays.filter(function (p) { return (p.date || "").slice(0, 7) === ui.month; });
     var led = curList(rsM, psM), all = curList(rows, pays), clients = allClients();
     var debtors = clients.map(function (n) { return [n, ledgerOf(n)]; }).filter(function (x) { return debtsOf(x[1]).length; })
@@ -977,8 +1225,12 @@ h1 { font-size: 34px; letter-spacing: -.026em; }
     if (fxActive()) h += '<div class="fxline">' + esc(t("fx_line", { r: fmt(fx.rate), s: t("fx_cbu"), d: fxDate() })) + '</div>';
     h += '<div class="tiles"><button type="button" data-goto="works"><b>' + rsM.length + '</b><small>' + esc(t("st_works")) + '</small>' + (progN() ? '<span class="pgn">● ' + esc(t("n_prog", { n: progN() })) + '</span>' : '') + '</button><button type="button" data-goto="clients"><b>' + Object.keys(activeM).length + '</b><small>' + esc(t("st_clients")) + '</small></button><button type="button" data-goto="debtors"><b>' + debtors.length + '</b><small>' + esc(t("st_debtors")) + '</small></button></div>';
     if (monthExps().length) { var fp = finParts(rsM); h += '<div class="group"><div class="kv"><span>' + esc(t("fin_net")) + '</span><b class="' + (fp.net.some(function (x) { return x[1] < 0; }) ? "debt" : "good") + '">' + esc(fp.net.map(function (x) { return moneyC(x[1], x[0]); }).join(" + ")) + '</b></div></div>'; }
+    h += '<div class="hcards" role="list">' + [["expl", "hc1", t("exp_title"), '<path d="M3 8h15a3 3 0 0 1 3 3v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8z"/><path d="M3 8l11-4v4M17 14.5h2"/>'], ["works", "hc2", t("hc_orders"), '<path d="M9 4h6a1 1 0 0 1 1 1v1H8V5a1 1 0 0 1 1-1z"/><path d="M8 6H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-2"/><path d="M8.5 12h7M8.5 16h5"/>'], ["stats", "hc3", t("tab_stats"), '<path d="M5 20V11M12 20V5M19 20v-7"/>'], ["clients", "hc4", t("srch_docs"), '<circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-6 8-6s8 2 8 6"/>']].map(function (c) {
+      return '<button type="button" role="listitem" class="hc ' + c[1] + '" ' + (c[0] === "works" || c[0] === "clients" ? 'data-goto="' + c[0] + '"' : 'data-sgo="' + (c[0] === "expl" ? "expl" : "tab:stats") + '"') + '><span class="hi"><svg viewBox="0 0 24 24">' + c[3] + '</svg></span><b>' + esc(c[2]) + '</b></button>';
+    }).join("") + '</div>';
     if (!rows.length) h += '<div class="group"><div class="empty">' + esc(t("empty_all")) + '<br><br><button class="btn primary sm" data-tab="add">' + esc(t("add_first")) + '</button></div></div>';
-    return h;
+    var hq = (ui.hq || "").trim();
+    return '<div id="hres">' + (hq ? homeSearchHtml(hq) : "") + '</div><div id="hbody"' + (hq ? " hidden" : "") + '>' + h + '</div>';
   }
 
   function listHtml() {
@@ -1059,7 +1311,7 @@ h1 { font-size: 34px; letter-spacing: -.026em; }
     if (!pg) {
       var thn = { auto: t("th_auto"), light: t("th_light"), dark: t("th_dark") }[themeMode] || "";
       return '<div class="labcard">' + (settings.logo ? '<img class="lg" src="' + settings.logo + '" alt="">' : '') + '<div><b>' + esc(settings.labName || t("title")) + '</b><small>' + esc(t("lab_sub")) + '</small></div></div>' +
-        '<div class="group">' + nav("g_lab", "lab", t("sg_lab"), settings.labName) + nav("g_look", "gear", t("sg_look"), langName(lang) + " · " + thn) + nav("g_sec", "lock", t("sg_sec"), pinHash() ? t("pin_on") : t("pin_off")) + nav("fx", "globe", t("fx_l"), fxActive() ? fmt(fx.rate) : t("fx_off")) + nav("g_data", "cloud", t("sg_data"), "v56") + '</div>';
+        '<div class="group">' + nav("g_lab", "lab", t("sg_lab"), settings.labName) + nav("g_look", "gear", t("sg_look"), langName(lang) + " · " + thn) + nav("g_sec", "lock", t("sg_sec"), pinHash() ? t("pin_on") : t("pin_off")) + nav("fx", "globe", t("fx_l"), fxActive() ? fmt(fx.rate) : t("fx_off")) + nav("g_data", "cloud", t("sg_data"), "v63") + '</div>';
     }
     if (pg === "g_lab") {
       var lgb = '<div class="group"><div class="srow" style="min-height:132px">' + (settings.logo ? '<img class="lg lg-l" src="' + settings.logo + '" alt="">' : '<span class="lg lg-l lg-e">' + SI.lab + '</span>') +
@@ -1111,8 +1363,8 @@ h1 { font-size: 34px; letter-spacing: -.026em; }
     if (pg === "mode") return '<div class="group">' + [["auto", t("th_auto"), SI.auto], ["light", t("th_light"), SI.sun], ["dark", t("th_dark"), SI.moon]].map(function (x) { return '<button type="button" class="srow pick" data-themeset="' + x[0] + '" aria-pressed="' + (themeMode === x[0]) + '">' + x[2].replace("<svg", '<svg class="ic"') + '<span>' + esc(x[1]) + '</span>' + (themeMode === x[0] ? '<svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>' : "") + '</button>'; }).join("") + '</div>' + '<div class="sh2">' + SI.sun + esc(t("glass_l")) + '</div><div class="group"><div class="gl-demo" style="flex-direction:column;align-items:stretch"><div class="gl-prev"><span>Liquid Glass</span></div><div class="gl-demo" style="padding:0"><small>' + esc(t("glass_clear")) + '</small><input id="g-range" type="range" min="0" max="100" step="1" value="' + glassPct + '"><small>' + esc(t("glass_tint")) + '</small></div></div></div><p class="note" style="padding:0 4px">' + esc(t("glass_note")) + '</p>';
     if (pg === "pdf") return '<div class="group"><div class="srow"><span>' + esc(t("pdf_lang")) + '</span><span style="margin-left:auto" class="seg small inline">' + pdfLangBtns(pl) + '</span></div></div><p class="note" style="padding:0 4px">' + esc(t("pdf_note")) + '</p>';
     if (pg === "data") return '<div class="group"><button type="button" class="srow" data-act="backup">' + SI.cloud.replace('<svg', '<svg class="ic"') + '<span>' + esc(t("row_backup")) + '</span><span class="chev">›</span></button>' +
-      '<label class="srow" style="cursor:pointer">' + SI.cloud.replace('<svg', '<svg class="ic"') + '<span>' + esc(t("row_restore")) + '</span><span class="chev">›</span><input id="restore" type="file" accept="application/json,.json" hidden></label></div><p class="note" style="padding:0 4px">' + esc(t("backup_note")) + '</p>';
-    return '<div class="group"><div class="srow">' + SI.info.replace('<svg', '<svg class="ic"') + '<span>' + esc(t("version")) + '</span><span class="val">v53</span></div></div>';
+      '<label class="srow" style="cursor:pointer">' + SI.cloud.replace('<svg', '<svg class="ic"') + '<span>' + esc(t("row_restore")) + '</span><span class="chev">›</span><input id="restore" type="file" accept="application/json,.json" hidden></label></div><p class="note" style="padding:0 4px">' + esc(t("backup_note")) + '</p><p class="note" style="padding:0 4px">' + esc(lastBk() ? t("bk_last", { d: lastBk().split("-").reverse().join(".") }) : t("bk_never")) + '</p>';
+    return '<div class="group"><div class="srow">' + SI.info.replace('<svg', '<svg class="ic"') + '<span>' + esc(t("version")) + '</span><span class="val">v63</span></div></div>';
   }
   function addView() {
     var h = "";
@@ -1232,7 +1484,8 @@ h1 { font-size: 34px; letter-spacing: -.026em; }
     if (cur) lines.push(cur);
     return lines;
   }
-  function buildPages(L, doctor, list) {
+  function buildPages(L, doctor, list, opt) {
+    opt = opt || {};
     var W = 794, H = 1123, S = 2, M = 46, pages = [], ctx, y;
     var tots = totalsBy(list, true), mixed = tots.length > 1, single = tots.length ? tots[0][0] : "UZS";
     var cols = [["№", 28, "l"], ["th_patient", 112, "l"], ["th_formula", 124, "l"], ["th_type", 152, "l"], ["th_qty", 68, "r"], ["th_price", 100, "r"], ["th_sum", 106, "r"]];
@@ -1270,7 +1523,7 @@ h1 { font-size: 34px; letter-spacing: -.026em; }
     y += Math.max(62, 36 + (lines.length - 1) * 17); ctx.strokeStyle = LINE; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(M, y); ctx.lineTo(W - M, y); ctx.stroke(); y += 34;
     ctx.textAlign = "left"; ctx.fillStyle = INK; ctx.font = "700 22px " + DISPLAY; ctx.fillText(tr(L, "p_doc_title"), M, y); y += 28;
     var dt = new Date(), ds = pad(dt.getDate()) + "." + pad(dt.getMonth() + 1) + "." + dt.getFullYear();
-    [[tr(L, "p_doctor"), doctor], [tr(L, "p_period"), monthLabelL(L, ui.month)], [tr(L, "p_date"), ds]].forEach(function (p) {
+    [[tr(L, "p_doctor"), doctor], [tr(L, "p_period"), opt.periodLabel || monthLabelL(L, ui.month)], [tr(L, "p_date"), ds]].forEach(function (p) {
       ctx.font = "400 14px " + FONT; ctx.fillStyle = MUT; ctx.textAlign = "left"; ctx.fillText(p[0] + ":", M, y);
       ctx.fillStyle = INK; ctx.font = "600 14px " + FONT; ctx.fillText(p[1], M + 130, y); y += 22;
     });
@@ -1283,7 +1536,7 @@ h1 { font-size: 34px; letter-spacing: -.026em; }
       var n = Math.max(wrap(ctx, r.patient, cols[1][1] - 12).length, wrap(ctx, f, cols[2][1] - 12).length, wrap(ctx, ty, cols[3][1] - 12).length,
         wrap(ctx, cp, cols[5][1] - 12).length, wrap(ctx, cs, cols[6][1] - 12).length);
       var nl = [];
-      var xt = [r.urgent ? tr(L, "p_urgent") : "", r.shade ? tr(L, "p_shade") + ": " + r.shade : "", r.note ? tr(L, "p_note") + ": " + r.note : ""].filter(Boolean).join(" · ");
+      var xt = [opt.all ? dfull(r.date) : "", r.urgent ? tr(L, "p_urgent") : "", r.shade ? tr(L, "p_shade") + ": " + r.shade : "", r.note ? tr(L, "p_note") + ": " + r.note : ""].filter(Boolean).join(" · ");
       if (xt) { ctx.font = "400 12px " + FONT; nl = wrap(ctx, xt, cols[1][1] + cols[2][1] + cols[3][1] - 12); ctx.font = "400 13px " + FONT; }
       var rh = n * 17 + 10 + nl.length * 15;
       if (y + rh > H - M - 40) { newPage(); tableHead(); }
@@ -1301,12 +1554,35 @@ h1 { font-size: 34px; letter-spacing: -.026em; }
     });
     if (y + 16 + tots.length * 30 > H - M) newPage();
     y += 12;
-    tots.forEach(function (tc, k) {
+    (opt.summary ? [] : tots).forEach(function (tc, k) {
       var yy = y + 20 + k * 30;
       ctx.fillStyle = INK; ctx.textAlign = "right"; ctx.font = "700 18px " + FONT;
       ctx.fillText(moneyC(tc[1], tc[0]), W - M, yy);
       if (k === 0) { ctx.font = "600 14px " + FONT; ctx.fillStyle = MUT; var tw = ctx.measureText(moneyC(tc[1], tc[0])).width; ctx.font = "700 18px " + FONT; tw = ctx.measureText(moneyC(tc[1], tc[0])).width; ctx.font = "600 14px " + FONT; ctx.textAlign = "right"; ctx.fillText(tr(L, "p_sum"), W - M - tw - 14, yy); }
     });
+    if (opt.summary) {
+      var pl = opt.pays || [], led = curList(list, pl, true);
+      var need = function (h) { if (y + h > H - M - 30) newPage(); };
+      if (pl.length) {
+        need(70); y += 18; ctx.textAlign = "left"; ctx.fillStyle = INK; ctx.font = "700 15px " + FONT; ctx.fillText(tr(L, "p_pays"), M, y + 14); y += 28;
+        pl.forEach(function (q) {
+          need(26); ctx.font = "400 13px " + FONT; ctx.fillStyle = MUT; ctx.textAlign = "left"; ctx.fillText(dfull(q.date), M + 6, y + 15);
+          ctx.fillStyle = INK; ctx.fillText(q.note ? wrap(ctx, q.note, 330)[0] : "", M + 112, y + 15);
+          ctx.textAlign = "right"; ctx.font = "600 13px " + FONT; ctx.fillText(moneyC(Number(q.amount) || 0, q.cur === "USD" ? "USD" : "UZS"), W - M - 6, y + 15);
+          y += 24; ctx.strokeStyle = "#ddd"; ctx.lineWidth = 0.7; ctx.beginPath(); ctx.moveTo(M, y); ctx.lineTo(W - M, y); ctx.stroke();
+        });
+      }
+      led.forEach(function (x) {
+        need(112); y += 22;
+        [[tr(L, "p_tot_l"), moneyC(x[1], x[0]), 0], [tr(L, "p_paid_l"), moneyC(x[2], x[0]), 0], [x[3] < -0.005 ? tr(L, "p_adv") : tr(L, "p_debt_l"), moneyC(Math.abs(x[3]) < 0.005 ? 0 : x[3], x[0]), 1]].forEach(function (ln) {
+          ctx.textAlign = "left"; ctx.fillStyle = ln[2] ? INK : MUT; ctx.font = (ln[2] ? "700 16px " : "400 14px ") + FONT; ctx.fillText(ln[0], W / 2 - 40, y + 16);
+          ctx.textAlign = "right"; ctx.fillStyle = INK; ctx.font = (ln[2] ? "700 18px " : "600 14px ") + FONT; ctx.fillText(ln[1], W - M, y + 16);
+          y += ln[2] ? 30 : 24; if (!ln[2]) { ctx.strokeStyle = "#ddd"; ctx.lineWidth = 0.7; ctx.beginPath(); ctx.moveTo(W / 2 - 40, y - 4); ctx.lineTo(W - M, y - 4); ctx.stroke(); }
+        });
+      });
+      var ov = opt.overall ? debtText(opt.overall) : "";
+      if (ov) { need(50); y += 16; ctx.textAlign = "left"; ctx.fillStyle = MUT; ctx.font = "400 13px " + FONT; ctx.fillText(tr(L, "p_overall") + ":", M, y + 14); ctx.textAlign = "right"; ctx.fillStyle = INK; ctx.font = "700 14px " + FONT; ctx.fillText(ov, W - M, y + 14); }
+    }
     pages.forEach(function (c, i) {
       var g = c.getContext("2d"); g.setTransform(S, 0, 0, S, 0, 0); g.textAlign = "center"; g.fillStyle = "#777"; g.font = "400 11px " + FONT;
       g.fillText((settings.labName ? settings.labName + " · " : "") + (i + 1) + " / " + pages.length, W / 2, H - 22);
@@ -1343,19 +1619,24 @@ h1 { font-size: 34px; letter-spacing: -.026em; }
       document.fonts.load('600 13px "IBM Plex Sans"', sample), document.fonts.load('700 28px "Familjen Grotesk"', sample)
     ]).catch(function () {}).then(function () { return document.fonts.ready; });
   }
-  function makePdf() {
+  function dfull(d) { return String(d || "").split("-").reverse().join("."); }
+  function makePdf(mode) {
     if (ui.busy || !downloads) return;
     if (needSettings()) { ui.tab = "settings"; ui.setPage = "g_lab"; render(); window.scrollTo(0, 0); toast(t("t_need_set")); return; }
-    var list = live(inMonth()).filter(function (r) { return r.doctor === ui.client; }).sort(byOrder);
-    if (!list.length) { toast(t("no_works_month")); return; }
+    var all = mode === "all", doctor = ui.client, L = ui.pdfLang || lang;
+    var inP = function (d) { return all || (d || "").slice(0, 7) === ui.month; };
+    var list = live(rows.filter(function (r) { return r.doctor === doctor && inP(r.date); })).sort(all ? function (a, b) { return (a.date || "") < (b.date || "") ? -1 : (a.date || "") > (b.date || "") ? 1 : byOrder(a, b); } : byOrder);
+    var plist = pays.filter(function (q) { return q.doctor === doctor && inP(q.date); }).sort(function (a, b) { return (a.date || "") < (b.date || "") ? -1 : 1; });
+    if (!list.length && !plist.length) { toast(t("no_works_month")); return; }
+    var ds = list.map(function (r) { return r.date; }).concat(plist.map(function (q) { return q.date; })).filter(Boolean).sort();
+    var plabel = all ? tr(L, "p_all") + (ds.length ? " (" + dfull(ds[0]) + " – " + dfull(ds[ds.length - 1]) + ")" : "") : monthLabelL(L, ui.month);
     ui.busy = true; render();
-    var doctor = ui.client, L = ui.pdfLang || lang;
     loadFonts().then(function () {
-      var blob = pdfFromCanvases(buildPages(L, doctor, list));
+      var blob = pdfFromCanvases(buildPages(L, doctor, list, { all: all, summary: true, pays: plist, periodLabel: plabel, overall: all ? null : ledgerOf(doctor, true) }));
       var safe = doctor.replace(/[^A-Za-z0-9]+/g, "_").replace(/^_|_$/g, "") || tr(L, "p_who");
       if (ui.lastUrl) URL.revokeObjectURL(ui.lastUrl);
       ui.lastUrl = URL.createObjectURL(blob);
-      return downloads.save({ filename: tr(L, "p_file") + "_" + safe + "_" + ui.month + ".pdf", data: blob });
+      return downloads.save({ filename: tr(L, "p_file") + "_" + safe + "_" + (all ? "all" : ui.month) + ".pdf", data: blob });
     }).then(function () { toast(t("t_pdf_ok")); },
       function (e) { if (!e || e.code !== "declined") toast(t("t_pdf_fail") + " (" + ((e && e.code) || (e && e.message) || "!") + ")"); })
       .then(function () { ui.busy = false; render(); });
@@ -1444,7 +1725,7 @@ h1 { font-size: 34px; letter-spacing: -.026em; }
 
   /* ---------- Buyurtma raqami va shifokor ID ---------- */
   var idSent = {};
-  function pad(n, w) { n = String(n); while (n.length < w) n = "0" + n; return n; }
+  function pad(n, w) { n = String(n); w = w || 2; while (n.length < w) n = "0" + n; return n; }
   function noText(r) { return r && r.no ? "#" + pad(r.no, 3) : ""; }
   function docIdText(name) { return ""; }
   function nextNo() { var m = 0; rows.forEach(function (r) { if (r.no > m) m = r.no; }); return m + 1; }
@@ -1760,6 +2041,34 @@ h1 { font-size: 34px; letter-spacing: -.026em; }
   function initLock() { if (pinHash()) lockOpen("unlock"); }
 
   /* ---------- events ---------- */
+  var exitAt = 0;
+  function backStep() {
+    if (ui.pdfSheet) { ui.pdfSheet = false; render(); return true; }
+    if (ui.tkConfirm) { ui.tkConfirm = ""; render(); return true; }
+    if (ui.tkAdd || ui.tkNew) { ui.tkAdd = false; ui.tkNew = false; render(); return true; }
+    if (ui.expSheet) { ui.expSheet = null; render(); return true; }
+    if (ui.paySheet) { ui.paySheet = null; render(); return true; }
+    if (ui.dsheet) { ui.dsheet = null; render(); return true; }
+    if (ui.shsheet) { ui.shsheet = false; render(); return true; }
+    if (ui.sheet) { ui.sheet = null; render(); return true; }
+    var bk = $("#back");
+    if (bk && !bk.hidden) { bk.click(); return true; }
+    if (ui.hq) { ui.hq = ""; render(); return true; }
+    if (ui.tab === "add" && ui.step > 1) { ui.step = ui.step - 1; render(); window.scrollTo(0, 0); return true; }
+    if (ui.tab !== "home") { go("home"); return true; }
+    return false;
+  }
+  function histPush() { try { history.pushState({ a: 1 }, ""); } catch (e) {} }
+  function histInit() {
+    try { history.replaceState({ r: 1 }, ""); } catch (e) { return; }
+    histPush();
+    window.addEventListener("popstate", function () {
+      var lk = document.querySelector(".lock"); if (lk && !lk.hidden) { histPush(); return; }
+      if (backStep()) { histPush(); return; }
+      if (Date.now() - exitAt < 2200) { exitAt = 0; try { history.back(); } catch (e) {} return; }
+      exitAt = Date.now(); toast(t("exit_hint")); histPush();
+    });
+  }
   function go(tab) { ui.sheet = null; ui.tab = tab; if (tab !== "report") ui.onlyDebt = false; if (tab !== "settings") ui.pdraft = null; if (tab !== "settings") ui.setPage = ""; render(); window.scrollTo(0, 0); }
   function shiftMonth(n) {
     var p = ui.month.split("-").map(Number), dt = new Date(p[0], p[1] - 1 + n, 1);
@@ -1793,6 +2102,20 @@ h1 { font-size: 34px; letter-spacing: -.026em; }
   function endEdit() { ui.editId = ""; ui.pendingDel = false; ui.draft = newDraft(ui.doctor, null); var back = ui.returnTab || "add"; ui.returnTab = "add"; go(back); }
   document.addEventListener("click", function (e) {
     var tg = e.target, el;
+    if (tg.closest("#hres")) ui.hq = "";
+    if ((el = tg.closest("[data-sgo]"))) {
+      var sg = el.dataset.sgo, sp = sg.split(":"), sk = sp[0], sv = sp.slice(1).join(":");
+      ui.sheet = null; window.scrollTo(0, 0);
+      if (sk === "expl") { ui.tab = "stats"; ui.stab = "all"; ui.setPage = ""; ui.expAll = false; render(); var ex0 = document.getElementById("exps"); if (ex0) ex0.scrollIntoView(); return; }
+      if (sk === "tab") { ui.tab = sv; ui.setPage = ""; if (sv === "stats") ui.stab = "all"; return render(); }
+      if (sk === "set") { ui.tab = "settings"; ui.setPage = sv; return render(); }
+      if (sk === "new") return go("add");
+      if (sk === "today") { ui.tab = "home"; ui.today = true; ui.tkAdd = false; return render(); }
+      if (sk === "notif") { ui.tab = "home"; ui.notif = true; return render(); }
+      if (sk === "exp") { ui.tab = "stats"; ui.stab = "all"; ui.expAll = true; render(); var ee = exps.filter(function (x) { return x.id === sv; })[0]; if (ee) { ui.expSheet = { id: ee.id, kind: ee.kind || "other", amount: ee.amount, cur: ee.cur === "USD" ? "USD" : "UZS", date: ee.date, note: ee.note || "", createdAt: ee.createdAt, sure: false }; render(); } return; }
+      if (sk === "pay") { ui.client = sv; ui.ctab = "pay"; ui.tab = "report"; ui.q = ""; return render(); }
+      return;
+    }
     if ((el = tg.closest("[data-themeset]"))) {
       themeMode = el.dataset.themeset; try { localStorage.setItem(LS_THEME, themeMode); } catch (x) {}
       if ($("#s-name")) { settings.labName = $("#s-name").value.trim(); settings.phone = $("#s-phone").value.trim(); settings.address = $("#s-addr").value.trim(); if ($("#s-ig")) { settings.instagram = $("#s-ig").value.trim(); settings.telegram = $("#s-tg").value.trim(); } }
@@ -1816,9 +2139,15 @@ h1 { font-size: 34px; letter-spacing: -.026em; }
       var qs = { 1: ["Kim eng ko'p qarzdor? Qisqa ro'yxat ber.", "Кто больше всех должен? Короткий список."], 2: ["Shu oy bo'yicha qisqa xulosa yoz: ishlar, to'lovlar, qarzlar.", "Кратко подведи итоги месяца: работы, оплаты, долги."], 3: ["Eng katta qarzdor doktorga muloyim eslatma xabari yoz.", "Напиши вежливое напоминание о долге врачу с самым большим долгом."] };
       ui.aiQ = qs[el.dataset.aiq][lang === "ru" ? 1 : 0]; var qi = $("#ai-q"); if (qi) qi.value = ui.aiQ; return askAi();
     }
+    if ((el = tg.closest("[data-sper]"))) { ui.sper = el.dataset.sper; return render(); }
+    if ((el = tg.closest("[data-stab]"))) { ui.stab = el.dataset.stab; return render(); }
+    if ((el = tg.closest("[data-sshift]"))) { var sp0 = ui.sper === "q" ? 3 : ui.sper === "y" ? 12 : 1; return shiftMonth(Number(el.dataset.sshift) * sp0); }
+    if ((el = tg.closest("[data-mset]"))) { ui.month = el.dataset.mset; ui.sper = "m"; return render(); }
     if ((el = tg.closest("[data-mshift]"))) return shiftMonth(Number(el.dataset.mshift));
     if ((el = tg.closest("[data-hmode]"))) { ui.hmode = el.dataset.hmode; ui.onlyDebt = false; return render(); }
     if ((el = tg.closest("[data-goto]"))) { var gt = el.dataset.goto; ui.client = ""; ui.q = ""; ui.hmode = gt === "works" ? "orders" : "clients"; ui.onlyDebt = gt === "debtors"; return go("report"); }
+    if (tg.closest("[data-pdfclose]")) { ui.pdfSheet = false; return render(); }
+    if ((el = tg.closest("[data-pdfgo]"))) { ui.pdfSheet = false; render(); return makePdf(el.dataset.pdfgo); }
     if (tg.closest("[data-tkclose]")) { ui.tkConfirm = ""; ui.tkAdd = false; ui.tkNew = false; return render(); }
     if ((el = tg.closest("[data-tkchip]"))) {
       var ct = tkChips()[Number(el.dataset.tkchip)]; if (!ct) return;
@@ -1920,7 +2249,7 @@ h1 { font-size: 34px; letter-spacing: -.026em; }
     }
     var a = tg.closest("[data-act]"); if (!a) return;
     var act = a.dataset.act;
-    if (act === "pdf") return makePdf();
+    if (act === "pdf") { ui.pdfSheet = true; return render(); }
     if (act === "next") return goNext();
     if (act === "prev") { ui.step = Math.max(1, (ui.step || 1) - 1); render(); return window.scrollTo(0, 0); }
     if (act === "logo-del") { return saveSettings({ logo: "" }).then(function () { render(); }); }
@@ -1931,6 +2260,8 @@ h1 { font-size: 34px; letter-spacing: -.026em; }
     if (act === "clear-teeth") { ui.draft.teeth = []; return render(); }
     if (act === "cancel") return endEdit();
     if (act === "cancel-new") { ui.draft = newDraft(ui.doctor, null); ui.more = undefined; return go("home"); }
+    if (act === "hs-open") { ui.hsOpen = true; render(); var hq0 = $("#hq"); if (hq0) hq0.focus(); return; }
+    if (act === "hs-close") { ui.hsOpen = false; ui.hq = ""; return render(); }
     if (act === "bell-open") { ui.notif = true; window.scrollTo(0, 0); return render(); }
     if (act === "today-open") { ui.today = true; ui.tkAdd = false; window.scrollTo(0, 0); return render(); }
     if (act === "tk-add-toggle") { ui.tkAdd = !ui.tkAdd; ui.tkNew = false; return render(); }
@@ -1942,6 +2273,7 @@ h1 { font-size: 34px; letter-spacing: -.026em; }
       if (ex.indexOf(tv) < 0) ex.push(tv); try { localStorage.setItem(LS_CHIPS, JSON.stringify(ex)); } catch (e) {}
       ui.tkText = ""; ui.tkNew = false; return render();
     }
+    if (act === "exp-all") { ui.expAll = !ui.expAll; return render(); }
     if (act === "exp-new") { ui.expSheet = { id: "", kind: "material", amount: "", cur: ui.lastExpCur || "UZS", date: today(), note: "", sure: false }; return render(); }
     if (act === "exp-save") {
       var es = ui.expSheet, eam = Number(es.amount);
@@ -1972,14 +2304,15 @@ h1 { font-size: 34px; letter-spacing: -.026em; }
       return removeRow(id).then(function () { toast(t("t_deleted")); endEdit(); });
     }
     if (act === "ai-ask") return askAi();
+    if (act === "bk-later") { try { localStorage.setItem(LS_BKL, String(Date.now())); } catch (x) {} return render(); }
     if (act === "backup") {
       var bn = "hisob-zaxira-" + today() + ".json";
       return phAll().catch(function () { return []; }).then(function (list) {
         return Promise.all(list.map(function (p) { return blobToData(p.blob).then(function (d) { return { id: p.id, rowId: p.rowId, step: p.step, note: p.note, at: p.at, data: d }; }); }));
       }).then(function (photos) {
-        var bb = new Blob([JSON.stringify({ v: 3, rows: rows, pays: pays, exps: exps, settings: settings, photos: photos })], { type: "application/json" });
-        if (!downloads) return download(bn, bb);
-        return downloads.save({ filename: bn, data: bb }).then(function () { toast(t("t_backup_ok")); },
+        var bb = new Blob([JSON.stringify({ v: 4, rows: rows, pays: pays, exps: exps, tasks: tasks, settings: settings, prefs: backupPrefs(), photos: photos })], { type: "application/json" });
+        if (!downloads) { download(bn, bb); bkMark(); toast(t("t_backup_ok")); return render(); }
+        return downloads.save({ filename: bn, data: bb }).then(function () { bkMark(); toast(t("t_backup_ok")); render(); },
           function (er) { if (!er || er.code !== "declined") toast(t("t_fail") + " (" + ((er && er.code) || "!") + ")"); });
       });
     }
@@ -2004,6 +2337,7 @@ h1 { font-size: 34px; letter-spacing: -.026em; }
     if (id === "g-range") { glassPct = Number(e.target.value); applyGlass(); try { localStorage.setItem(LS_GLASS, String(glassPct)); } catch (x) {} return; }
     if (id === "ph-note") { if (ui.ph) ui.ph.note = e.target.value; return; }
     if (id === "ai-q") { ui.aiQ = e.target.value; return; }
+    if (id === "hq") { ui.hq = e.target.value; var hr = $("#hres"), hb = $("#hbody"), hz = ui.hq.trim(); if (hr) hr.innerHTML = hz ? homeSearchHtml(hz) : ""; if (hb) hb.hidden = !!hz; return; }
     if (id === "q") { ui.q = e.target.value; var l = $("#lst"); if (l) l.innerHTML = listHtml(); return; }
     if (id === "tk-order") { ui.tkOrder = e.target.value; return; }
     if (id === "tk-new") { ui.tkText = e.target.value; return; }
@@ -2048,34 +2382,21 @@ h1 { font-size: 34px; letter-spacing: -.026em; }
       var rd = new FileReader();
       rd.onload = function () {
         try {
-          var j = JSON.parse(rd.result), n = 0;
+          var j = JSON.parse(rd.result), cl = cleanBackup(j), n = 0;
+          if (!cl) { toast(t("t_bad_file")); return; }
           phRestore(j.photos);
           if (db) {
-            var rs = (j.rows || []).filter(function (r) { return r && r.id; }).map(norm), ps = (j.pays || []).filter(function (q) { return q && q.id; });
-            var xs = (j.exps || []).filter(function (q) { return q && q.id; });
-            Promise.all(rs.map(saveRow).concat(ps.map(savePay)).concat(xs.map(saveExp))).then(function () {
-              if (j.settings) saveSettings(j.settings);
-              toast(t("t_restored", { n: rs.length }));
+            Promise.all(cl.rows.map(saveRow).concat(cl.pays.map(savePay)).concat(cl.exps.map(saveExp)).concat(cl.tasks.map(saveTask))).then(function () {
+              if (cl.settings) saveSettings(cl.settings);
+              applyPrefs(cl.prefs);
+              toast(t("t_restored", { n: cl.rows.length }));
             });
             return;
           }
-          (j.rows || []).forEach(function (r) {
-            if (!r || !r.id) return;
-            norm(r);
-            var i = rows.findIndex(function (x) { return x.id === r.id; });
-            if (i >= 0) rows[i] = r; else rows.push(r); n++;
-          });
-          (j.pays || []).forEach(function (p) {
-            if (!p || !p.id) return;
-            var k = pays.findIndex(function (x) { return x.id === p.id; });
-            if (k >= 0) pays[k] = p; else pays.push(p);
-          });
-          (j.exps || []).forEach(function (p) {
-            if (!p || !p.id) return;
-            var k = exps.findIndex(function (x) { return x.id === p.id; });
-            if (k >= 0) exps[k] = p; else exps.push(p);
-          });
-          if (j.settings) settings = Object.assign(settings, j.settings);
+          mergeById(rows, cl.rows.map(norm)); mergeById(pays, cl.pays); mergeById(exps, cl.exps); mergeById(tasks, cl.tasks);
+          n = cl.rows.length;
+          if (cl.settings) settings = Object.assign(settings, cl.settings);
+          applyPrefs(cl.prefs);
           lsSave(); render(); toast(t("t_restored", { n: n }));
         } catch (err) { toast(t("t_bad_file")); }
       };
@@ -2154,7 +2475,7 @@ h1 { font-size: 34px; letter-spacing: -.026em; }
       }
     };
   }
-  function startLocal() { lsLoad(); ready = true; setReady = true; render(); tkCleanup(); }
+  function startLocal() { lsLoad(); ready = true; setReady = true; render(); tkCleanup(); histInit(); }
   phLoadCounts().then(function (c) { phCount = c; render(); return phRelink(); });
   function startDb(d) {
     db = d;
@@ -2163,13 +2484,13 @@ h1 { font-size: 34px; letter-spacing: -.026em; }
       ready = true; render();
     }, function () { ready = true; render(); });
     db.collection(COLP).onSnapshot(function (snap) {
-      pays = snap.docs.map(function (x) { return Object.assign({}, x.data(), { id: x.id }); }); render();
+      pays = snap.docs.map(function (x) { return normD(Object.assign({}, x.data(), { id: x.id })); }); render();
     }, function () {});
     db.collection(COLT).onSnapshot(function (snap) {
       tasks = snap.docs.map(function (x) { return Object.assign({}, x.data(), { id: x.id }); }); render(); tkCleanup();
     }, function () {});
     db.collection(COLX).onSnapshot(function (snap) {
-      exps = snap.docs.map(function (x) { return Object.assign({}, x.data(), { id: x.id }); }); render();
+      exps = snap.docs.map(function (x) { return normD(Object.assign({}, x.data(), { id: x.id })); }); render();
     }, function () {});
     db.doc("settings/main").onSnapshot(function (snap) {
       if (snap.exists) settings = Object.assign({ labName: "", phone: "", address: "", cur: "so'm" }, snap.data());
